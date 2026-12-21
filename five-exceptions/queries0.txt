@@ -1,0 +1,14 @@
+Packing and covering triangles in K4-free graphs with bounded edge multiplicities, Tuza, rainbow matching and vertex cover in paths and cycles
+
+1. [ID=2612.12882] **A third of the way from 3 to 2: An improved upper bound for Tuza's conjecture**
+2. [ID=2606.09736] **Almost-perfect packings and Tuza's conjecture in the random geometric graph**
+3. [ID=2611.26280] **Rainbow Matchings in $K_{r+1}$-free Graphs**
+4. [ID=2511.04374] **Rainbow matchings in edge-colored graphs**
+5. [ID=2606.14097] **Rainbow cycles in triangle-free graphs**
+6. [ID=2601.16084] **Rainbow spanning structures in strongly edge-colored graphs**
+7. [ID=2511.12505] **Rainbow subgraphs of star-coloured graphs**
+8. [ID=2612.28026] **Three $K_r$-free graphs without a rainbow triangle**
+9. [ID=2604.21025] **A Complexity Dichotomy for Generalized Rainbow Matchings Based on Color Classes**
+10. [ID=2604.25556] **Grouped Color Deletion, Lasserre Exactness and Clique-Sum Locality for Rainbow Matching**
+11. [ID=2505.14386] **Rainbow Turán problems for a matching and any other graph**
+12. [ID=2405.18264] **Bollobás-Erdős-Tuza conjecture for graphs with no induced $K_{s,t}$**

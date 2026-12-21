@@ -1,0 +1,14 @@
+Critical graphs with small defect, totally odd K4 subdivisions and the maximum stable set versus minimum clique cover gap
+
+1. [ID=2611.26330] **Equality in the clique bound for critical graphs**
+2. [ID=2610.14241] **Restricting Odd Antiholes in Critical Graphs via List Coloring**
+3. [ID=2508.08119] **Coloring Graphs With No Totally Odd Clique Immersion**
+4. [ID=2611.28470] **Totally odd clique immersions in graphs with bounded independence number**
+5. [ID=2608.15302] **Odd minors or odd immersions in graphs with independence number two**
+6. [ID=2505.02812] **Totally odd subdivisions in Kneser graphs**
+7. [ID=2502.10227] **Totally odd immersions of complete graphs in graph products**
+8. [ID=2612.03579] **Triangles and colorings of odd-order 4-critical planar graphs**
+9. [ID=2606.11757] **Vertex-critical co-gem-free graphs**
+10. [ID=2608.20045] **A dichotomy for the number of vertex-critical ($P_5$, $H$)-free graphs when $H$ is bipartite**
+11. [ID=2604.06999] **Vertex-critical graphs in subfamilies of $(P_4+\ell P_1)$-free graphs**
+12. [ID=2512.12349] **Three-coloring triangle-free graphs without long forbidden paths**

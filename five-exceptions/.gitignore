@@ -1,0 +1,13 @@
+# Temporary replay files and compiler output
+/actual-replay.log
+/certificate/verify
+/certificate/groups
+__pycache__/
+*.pyc
+# Local typesetting output
+/Five.aux
+/Five.log
+/Five.out
+/Five.fls
+/Five.fdb_latexmk
+/Five.synctex.gz

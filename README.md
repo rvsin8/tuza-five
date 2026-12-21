@@ -1,5 +1,13 @@
-# Tuza Five
+# Five exceptional edges in triangle packing and covering
 
-A focused entry for the triangle packing and covering question in the small-packing regime, up to five edge-disjoint triangles. The broader problem is described in [Tuza Triangle Packing](https://github.com/rvsin8/tuza-triangle-packing).
+I wanted to know how many edges could break the usual multiplicity rule before an exact transfer stopped working. Here, **five counts exceptional host edges, not the size of a triangle packing**.
 
-**Release status:** This is a project description, not a new proof or a priority claim. There are no released manuscript or reproduction files here yet.
+- [Read the paper (PDF)](five-exceptions/Five.pdf)
+- [Replay the computer-assisted proof](five-exceptions/README.md)
+- [Check the literature comparison](five-exceptions/LITERATURE.md)
+
+For the restricted hosts and triangle families in the paper, up to five exceptional edges still permit an exact labelled transfer, which gives `3τ ≤ 4ν`. Six exceptional edges can defeat the transfer; the six-edge example does **not** violate the inequality. This is not a proof of the general Tuza conjecture.
+
+The note and verification materials are public. The positive transfer is a candidate for novelty, not an established priority claim. The finite parts have replayable checkers; there is no Lean certification or external referee report for this release.
+
+For the separate small-packing project, see [Tuza Triangle Packing](https://github.com/rvsin8/tuza-triangle-packing).

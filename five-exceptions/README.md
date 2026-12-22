@@ -1,5 +1,7 @@
 # Five exceptional edges in triangle packing and covering
 
+**Author** · Ravneet Singh
+
 Research preprint · 21 December 2026 · Computer-assisted proof
 
 [Read the paper (PDF)](Five.pdf) · [LaTeX source](Five.tex) · [Build the PDF](#building-the-pdf)

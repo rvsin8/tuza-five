@@ -1,8 +1,11 @@
 # Five exceptional edges in triangle packing and covering
 
+**Author** · Ravneet Singh
+
 I wanted to know how many edges could break the usual multiplicity rule before an exact transfer stopped working. Here, **five counts exceptional host edges, not the size of a triangle packing**.
 
 - [Read the paper (PDF)](five-exceptions/Five.pdf)
+- [View the LaTeX source](five-exceptions/Five.tex)
 - [Replay the computer-assisted proof](five-exceptions/README.md)
 - [Check the literature comparison](five-exceptions/LITERATURE.md)
 

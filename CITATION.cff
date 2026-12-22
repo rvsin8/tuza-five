@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this paper or its verification materials, please cite the preprint."
+title: "Five exceptional edges in triangle packing and covering"
+authors:
+  - family-names: Singh
+    given-names: Ravneet
+date-released: "2026-12-21"
+repository-code: "https://github.com/rvsin8/tuza-five"
+url: "https://github.com/rvsin8/tuza-five/blob/main/five-exceptions/Five.pdf"
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "Five exceptional edges in triangle packing and covering"
+  authors:
+    - family-names: Singh
+      given-names: Ravneet
+  year: 2026
+  month: 12
+  date-released: "2026-12-21"
+  notes: "Preprint"
+  url: "https://github.com/rvsin8/tuza-five/blob/main/five-exceptions/Five.pdf"

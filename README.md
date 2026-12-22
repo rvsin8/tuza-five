@@ -14,3 +14,20 @@ For the restricted hosts and triangle families in the paper, up to five exceptio
 The note and verification materials are public. The positive transfer is a candidate for novelty, not an established priority claim. The finite parts have replayable checkers; there is no Lean certification or external referee report for this release.
 
 For the separate small-packing project, see [Tuza Triangle Packing](https://github.com/rvsin8/tuza-triangle-packing).
+
+## Citation
+
+Ravneet Singh. *[Five exceptional edges in triangle packing and covering](five-exceptions/Five.pdf).* Preprint, December 21, 2026.
+
+Copy the BibTeX entry below or use the [citation metadata](CITATION.cff).
+
+```bibtex
+@unpublished{singh2026five,
+  author = {Singh, Ravneet},
+  title  = {Five exceptional edges in triangle packing and covering},
+  year   = {2026},
+  month  = dec,
+  note   = {Preprint},
+  url    = {https://github.com/rvsin8/tuza-five/blob/main/five-exceptions/Five.pdf}
+}
+```

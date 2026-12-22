@@ -9,7 +9,7 @@
 \usepackage{tikz}
 \usetikzlibrary{decorations.pathreplacing}
 \usepackage[font=small,labelfont=bf,labelsep=period]{caption}
-\usepackage[hidelinks,bookmarksnumbered=true,pdfdisplaydoctitle]{hyperref}
+\usepackage[hidelinks,bookmarksnumbered=true,pdfdisplaydoctitle,pdfusetitle]{hyperref}
 \hypersetup{
   pdftitle={Five exceptional edges in triangle packing and covering},
   pdfsubject={An exact labelled transfer to matching and vertex cover},
@@ -49,6 +49,7 @@
 \newcommand{\repo}{\url{https://github.com/rvsin8/tuza-five/tree/main/five-exceptions}}
 
 \title{\bfseries Five exceptional edges in\\triangle packing and covering}
+\author{Ravneet Singh}
 \date{December 21, 2026}
 
 \begin{document}
@@ -57,6 +58,8 @@
 \begin{center}
   {\fontsize{21}{25}\selectfont\@title\par}
   \vspace{.85em}
+  {\large\@author\par}
+  \vspace{.35em}
   {\normalsize\@date\par}
 \end{center}
 \makeatother

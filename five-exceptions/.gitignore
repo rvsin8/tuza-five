@@ -5,6 +5,7 @@
 __pycache__/
 *.pyc
 # Local typesetting output
+/build/
 /Five.aux
 /Five.log
 /Five.out

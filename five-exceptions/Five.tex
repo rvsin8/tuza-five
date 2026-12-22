@@ -1,166 +1,449 @@
+% Standalone preprint. Compile twice with pdfLaTeX for references and bookmarks.
 \documentclass[11pt,letterpaper]{article}
-\usepackage[margin=.9in,top=.94in,bottom=.92in,headheight=16pt]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{mathpazo,helvet,amsmath,amssymb,booktabs,microtype,fancyhdr,xcolor,tikz,hyperref}
-\definecolor{pine}{HTML}{08635C}
-\definecolor{rust}{HTML}{A63E25}
-\definecolor{ink}{HTML}{162E36}
-\definecolor{mist}{HTML}{EAF4F1}
-\hypersetup{colorlinks=true,urlcolor=pine,linkcolor=pine,pdftitle={Five exceptional edges in triangle packing and covering}}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\sffamily\small\color{pine} TRIANGLE PACKING\quad / \quad RESEARCH NOTE}
-\fancyhead[R]{\sffamily\small 21 DECEMBER 2026}
-\fancyfoot[L]{\small\itshape Exact transfer with five exceptional edges}
-\fancyfoot[R]{\sffamily\bfseries\thepage}
-\renewcommand{\headrulewidth}{.35pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{.5em}
-\setlength{\abovedisplayskip}{.38em}\setlength{\belowdisplayskip}{.38em}
-\newcommand{\sect}[1]{\par{\sffamily\bfseries\LARGE\color{pine}#1}\par\smallskip}
-\newcommand{\lead}[1]{\textbf{\color{pine}#1}\enspace}
-\newcommand{\markit}[1]{\textbf{\color{rust}#1}\enspace}
+\usepackage{lmodern}
+\usepackage[letterpaper,hmargin=1.12in,top=1.06in,bottom=1.05in,
+            headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,enumitem,needspace,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks,bookmarksnumbered=true,pdfdisplaydoctitle]{hyperref}
+\hypersetup{
+  pdftitle={Five exceptional edges in triangle packing and covering},
+  pdfsubject={An exact labelled transfer to matching and vertex cover},
+  pdfkeywords={triangle packing, triangle covering, matching, vertex cover, odd cycles}
+}
+
+% Page layout and print-safe figure styles.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Triangle packing and covering}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 2pt}
+\setlength{\intextsep}{13pt plus 3pt minus 2pt}
+\setlist{topsep=4pt,itemsep=2pt,parsep=0pt,leftmargin=*}
+\setlist[enumerate,1]{label=\textup{(\roman*)},leftmargin=2em}
+\setlist[itemize,1]{leftmargin=1.45em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\definecolor{accent}{HTML}{951C32}
+\tikzset{ordinary/.style={black,line width=.85pt},
+         marked/.style={draw=accent,fill=white,line width=1.05pt},
+         link/.style={draw=accent,line width=1pt,dash pattern=on 3pt off 2pt}}
+\captionsetup[table]{position=top,skip=6pt}
+\captionsetup[figure]{skip=6pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\F}{\mathcal F}
-\newcommand{\fin}{\hfill$\square$}
-\newcommand{\sm}{\smallskip}
-\newcommand{\odd}{\operatorname{odd}}
-\begin{document}\color{ink}
-{\sffamily\bfseries\color{pine}\fontsize{24}{27}\selectfont Five exceptional edges in triangle\\[3pt] packing and covering\par}
-{\large\itshape A sharp transfer theorem with unbounded multiplicities\par}
-\medskip
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\casehead}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\newcommand{\repo}{\url{https://github.com/rvsin8/tuza-five/tree/main/five-exceptions}}
 
-Let $G$ be finite and simple, with no $K_4$ or $W_5$ as a subgraph. The wheel has five rim vertices and a hub. Select any family $\F$ of distinct triangles. For a host edge $e$, let $m(e)$ count only the selected triangles containing $e$. Write $\nu$ for the maximum number of edge-disjoint members and $\tau$ for the minimum number of host edges hitting all members.
+\title{\bfseries Five exceptional edges in\\triangle packing and covering}
+\date{December 21, 2026}
 
-\medskip
-\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{5pt}
-\lead{Theorem.} Suppose there is a set $S$ of at most five host edges such that
+\begin{document}
+\thispagestyle{plain}
+\makeatletter
+\begin{center}
+  {\fontsize{21}{25}\selectfont\@title\par}
+  \vspace{.85em}
+  {\normalsize\@date\par}
+\end{center}
+\makeatother
+
+\begin{abstract}
+We study edge-disjoint packings and edge covers of selected triangles in
+graphs containing neither a $K_4$ nor a wheel with a five-vertex rim.
+Outside a set of at most five exceptional edges, each edge belongs to at
+most two selected triangles, and each selected triangle has at most two
+nonexceptional edges of multiplicity two. We construct a disjoint union of isolated
+edges and odd cycles of length at least seven whose matching and
+vertex-cover numbers equal the two triangle optima. We label the edges with distinct
+selected triangles so that incident edges have labels sharing a host edge. In particular, $3\tau\le4\nu$.
+The proof compresses even intervals and uses a finite certificate for a
+covering problem on five colours. A family of 23 triangles shows that
+six exceptional edges can prevent this labelled transfer.
+\end{abstract}
+
+\section{Introduction and main result}\label{sec:main}
+
+Let $G$ be a finite simple graph containing neither $K_4$ nor $W_5$ as a
+subgraph, where $W_5$ is the wheel with five rim vertices and a hub.
+Fix a family $\F$ of distinct triangles of $G$. The \emph{packing number}
+$\nu$ is the maximum number of pairwise edge-disjoint members of $\F$.
+The \emph{cover number} $\tau$ is the minimum number of host edges meeting
+all members of $\F$. Write $m(e)$ for the number of members containing
+the host edge $e$.
+
+For a graph $P$, let $\mu(P)$ and $b(P)$ be its maximum matching size
+and minimum vertex-cover size. We ask when a single graph $P$ can
+realize both $\nu$ and $\tau$ while retaining the incidence information
+needed to interpret its edges as selected triangles.
+
+\begin{theorem}[Five exceptional edges]\label{thm:main}
+Suppose there is a set $S\subseteq E(G)$ of at most five edges such that
 \begin{enumerate}
-\item every edge outside $S$ has multiplicity at most two, and
-\item each selected triangle contains at most two edges outside $S$ of multiplicity two.
+  \item $m(e)\le2$ for every $e\notin S$, and
+  \item each triangle in $\F$ contains at most two edges $e\notin S$
+        with $m(e)=2$.
 \end{enumerate}
-There is no multiplicity bound on $S$. There exists a disjoint union $P$ of isolated edges and odd cycles of length at least seven, with distinct edge labels in $\F$, such that
+There is no bound on $m(e)$ for $e\in S$. There exist a disjoint union
+$P$ of isolated edges and odd cycles of length at least seven and an
+injection $\lambda\colon E(P)\to\F$ such that
 \[
-   \mu(P)=\nu,\quad b(P)=\tau,\quad
-   \text{incident edges of }P\text{ have labels sharing a host edge}.
+  \mu(P)=\nu,\qquad b(P)=\tau,\qquad |E(P)|\le|\F|.
 \]
-Here $\mu$ denotes maximum matching size and $b$ minimum vertex cover size. In particular $|E(P)|\le|\F|$. The constant five cannot be replaced by six, even allowing \emph{any} simple $P$ with no triangles or pentagons.\vspace{3pt}}}
+Whenever two edges of $P$ meet, their labels share a host edge.
+The constant five is best possible, even if one allows any simple graph
+$P$ without triangles or pentagons.
+\end{theorem}
 
-\lead{Three repeated red bases.} Suppose every selected triangle has one red edge and two blue edges. The theorem allows \textbf{three repeated red edges and two blue edges of arbitrary multiplicity}, provided every remaining blue edge occurs at most twice. Put those five edges in $S$. All other red edges are private, giving the second hypothesis automatically. More generally the sum of the number of repeated reds and the number of blue edges of multiplicity at least three may be any number up to five. The blue root may be nonbipartite. No size or vertex-degree bound is needed.
+\begin{corollary}\label{cor:ratio}
+Under the hypotheses of Theorem~\ref{thm:main}, $3\tau\le4\nu$.
+The same inequality holds for every subfamily of $\F$.
+\end{corollary}
+\begin{proof}
+Each isolated edge contributes one to each optimum. A cycle of length
+$2j+1$ contributes $j$ to the matching number and $j+1$ to the cover
+number. Since $j\ge3$, we have $3(j+1)\le4j$. The hypotheses are
+preserved on passing to a subfamily.
+\end{proof}
 
-\lead{Quantitative consequence.} Each odd cycle of length $2j+1$ costs $j$ matching edges and $j+1$ cover vertices, with $j\ge3$. Hence $3\tau\le4\nu$, also for every subfamily. Equality occurs on a seven-wheel, even with a red spoke and the rim edges avoiding its foot coloured red. The six-edge obstruction satisfies this inequality and fails the labelled transfer.
+\paragraph{The coloured case.}
+Suppose that every selected triangle has one red edge and two blue edges.
+Take $S$ to consist of the red edges occurring at least twice and the
+blue edges occurring at least three times. If $|S|\le5$, both hypotheses
+hold. In particular, three repeated red bases and two blue edges may
+have arbitrary multiplicity provided that the remaining blue edges occur
+at most twice and all remaining reds occur at most once. The graph on
+blue edges in which each triangle joins its two blue sides need not be
+bipartite. There is no bound on the packing number or the host degrees.
 
-\lead{Status.} This is a computer-assisted proof. The finite certificate concerns an auxiliary problem on five colours. It imposes no bound on the size of the host or on the number of auxiliary groups. Neither the theorem nor its certificate has been checked in Lean. The comparison in the accompanying literature log supports \emph{candidate novel} status only.
-\newpage
-\sect{1\quad How to preserve both optima}
+Equality in Corollary~\ref{cor:ratio} occurs on a seven-wheel. Colour one
+spoke and the five rim edges avoiding its foot red, and all other edges
+blue. The seven triangles form a cycle of conflicts, so $\nu=3$ and
+$\tau=4$. The example with six exceptions in Section~\ref{sec:six}
+satisfies the inequality but admits no labelled transfer.
 
-Let $T$ be the graph on triangle labels, with adjacency for sharing a host edge. Any two distinct labels share at most one host edge. A third triangle meeting two pages $uvx,uvy$ along edges must contain $uv$, since otherwise it needs $xy$, producing $K_4$. Thus every clique of size at least two has a common host edge, and
+\paragraph{Outline.}
+We first reduce the problem to finding disjoint odd cycles within a
+matching bound. Compressing paths between marked triangles gives a
+packing and covering problem on groups of marks. Two cases require
+particular care. When the group packing number is one and the group
+cover number is three, we find a portion of a chain that two lifted
+cycles can omit. For larger packings, a
+finite certificate proves the group lemma for arbitrarily many groups.
+Sections~\ref{sec:examples}--\ref{sec:comparison} give examples, the
+sharpness argument and a comparison with an earlier circuit-cover
+theorem.
+
+\section{A reduction to disjoint odd cycles}\label{sec:cycles}
+
+Let $T$ be the \emph{interaction graph} on $\F$, in which two labels
+are adjacent if they share a host edge. Write $\alpha(T)$ for the
+independence number and $\theta(T)$ for the minimum number of cliques
+covering its vertices. Distinct triangles share at most one edge.
+If a third triangle meets both $uvx$ and $uvy$ along edges, it must
+contain $uv$. Otherwise it needs $xy$, which produces a $K_4$. Thus
+every clique of size at least two has a common host edge, giving
 \[
-                \nu=\alpha(T),\qquad \tau=\theta(T)
+   \nu=\alpha(T),\qquad \tau=\theta(T).
 \]
-where $\theta$ is minimum vertex clique cover size. The full triangle graph has no induced pentagon by Lakshmanan, Bujt\'as and Tuza, Theorem 13(c), since $W_5,K_5$ are absent. Selecting labels takes an induced subgraph.
+By Lakshmanan S, Bujt\'as and Tuza~\cite[Theorem~13(c)]{LBT}, the full
+triangle graph has no induced pentagon, since $W_5$ and $K_5$ are absent.
+The selected labels induce $T$, so the same exclusion holds in $T$.
 
-\lead{Cycles sufficient for transfer.} In a simple cycle of labels call each step by the name of the host edge shared by its ends. We will use odd cycles on which consecutive steps, including across the closing vertex, have different names. Any such cycle has length at least seven. A triangle would have a common edge. A chord of a pentagon would give three consecutive pairwise adjacent labels, and an induced pentagon was just excluded.
+Name each step of a simple cycle in $T$ by the unique host edge shared
+by its ends. We use odd cycles on which consecutive names are distinct,
+including the last and first names. Each such cycle has length at least
+seven. A triangle has a common edge, and a chord of a pentagon would
+make three consecutive labels pairwise adjacent. An induced pentagon
+has already been excluded.
 
-Set $d=\tau-\nu$. It suffices to find $d$ vertex-disjoint cycles of this kind with
-\[
-                     \sum_C \frac{|C|-1}{2}\le\nu .                 \tag{1}
-\]
-Indeed put their labels cyclically on the edges of new disjoint cycles of the same lengths. If the sum in (1) is $s$, a maximum independent set in $T$ uses at most $s$ of these labels. Take $\nu-s$ unused labels for isolated edges. This gives matching number $\nu$, cover number $\nu+d$, and the required incidence implication. If more than $d$ cycles are available within budget, take any $d$.
+\begin{lemma}[Cycle criterion]\label{lem:budget}
+Put $d=\tau-\nu$. For the positive assertion of Theorem~\ref{thm:main}
+it suffices to find $d$ vertex-disjoint odd cycles of this kind with
+\begin{equation}\label{eq:budget}
+   \sum_C \frac{|C|-1}{2}\le\nu .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put the labels of each cycle in cyclic order on the edges of a new
+cycle of the same length. Let $s$ be the sum in~\eqref{eq:budget}.
+A maximum independent set of $T$ uses at most $s$ of the cycle labels.
+At least $\nu-s$ of its labels are therefore available for isolated
+edges. Adding these gives matching number $\nu$, cover number
+$\nu+d$, and the required incidence implication. If more than $d$
+cycles are available within the bound, take any $d$.
+\end{proof}
 
-\lead{Ordinary paths.} Call members of $S$ colours, whether or not the host was originally coloured. A label carrying at least one colour is marked. Delete from $T$ all adjacencies witnessed by colours and denote the residual graph by $B$. Every ordinary adjacency comes from a distinct edge outside $S$. By hypothesis $B$ consists of paths and cycles, allowing isolated vertices.
+\subsection{Ordinary paths and cycles}\label{sec:paths}
+Call members of $S$ \emph{colours}, whether or not the host was originally coloured.
+A label carrying at least one colour is \emph{marked}. Delete from $T$ all
+adjacencies witnessed by colours and denote the residual graph by $B$. Every
+ordinary adjacency comes from a distinct edge outside $S$. By hypothesis $B$
+consists of paths and cycles, allowing isolated vertices.
 
-Remove unmarked isolates of $B$, or an unmarked leaf together with its neighbour, until none remain. The same isolate or leaf occurs in $T$. Each operation reduces both $\alpha$ and $\theta$ by one. For a leaf one may take it in a maximum stable set and pair it with its neighbour in a minimum clique partition. For restoration add an isolated root edge with the removed isolate or leaf as label. Keep $S$ fixed even if some colour now occurs only once.
+Remove unmarked isolates of $B$, or an unmarked leaf together with its neighbour,
+until none remain. The same isolate or leaf occurs in $T$. Each operation reduces
+both $\alpha$ and $\theta$ by one. For a leaf one may take it in a maximum stable
+set and pair it with its neighbour in a minimum clique partition. For restoration
+add an isolated root edge with the removed isolate or leaf as label. Keep $S$ fixed
+even if some colour now occurs only once.
 
-Entirely unmarked cycles are components of $T$. Realize an odd one directly and an even one of length $2j$ by $j$ isolated edges. From here on use $\nu,\tau$ for the remaining family. Each path endpoint, including an isolated position, is now marked. Every remaining circuit has a mark.
-\newpage
-\sect{2\quad Compressing the even intervals}
+Entirely unmarked cycles are components of $T$. Realize an odd one directly and an
+even one of length $2j$ by $j$ isolated edges. From here on use $\nu,\tau$ for the
+remaining family. Each path endpoint, including an isolated position, is now marked.
+Every remaining circuit has a mark.
 
-On each path or circuit of $B$ take the intervals between consecutive marked positions. The length $L$ counts ordinary edges. A circuit with one mark has one interval returning to that mark. Define the baseline
+% ----- Compression and lifting -----
+\section{Compressing intervals and lifting cycles}\label{sec:compression}
+
+\subsection{Groups of marked positions}\label{sec:groups}
+
+On each path or circuit of $B$ take the intervals between consecutive marked
+positions. The length $L$ counts ordinary edges. A circuit with one mark has one
+interval returning to that mark. Define the baseline
 \[
                             M=\sum_{\text{intervals}}\lfloor L/2\rfloor .
 \]
-A circuit whose intervals are all even already supplies its baseline in unmarked independent positions and can be covered by that many ordinary pairs. Set it aside, retaining its contribution to $M$. Any external contacts of its marked positions do not affect these choices.
+A circuit whose intervals are all even already supplies its baseline in unmarked
+independent positions and can be covered by that many ordinary pairs. Set it aside,
+retaining its contribution to $M$. Any external contacts of its marked positions do
+not affect these choices.
 
-Group marks connected by even intervals, keeping the interiors of those intervals with them. Each group is now a chain, possibly a single mark. Odd intervals are called links. A group is invalid if it has a link to itself or uses the same colour at two marks. Let $h$ count invalid groups. Every valid group has a nonempty support, the set of its colours, each occurring at just one mark.
+Group marks connected by even intervals, keeping the interiors of those intervals
+with them. Each group is now a chain, possibly a single mark. Odd intervals are
+called \emph{links}. A group is \emph{invalid} if it has a link to itself or uses
+the same colour at two marks. Let $h$ count invalid groups. Every valid group has a
+nonempty \emph{support}, the set of its colours, each occurring at just one mark.
+Figure~\ref{fig:intervals} shows the decomposition on a path.
 
-\begin{center}
-\begin{tikzpicture}[scale=.84,thick]
-\foreach \x in {0,...,13}{\coordinate (p\x) at (\x,0);}
-\draw[ink!65] (0,0)--(13,0);
-\draw[pine,line width=1.6pt] (0,0)--(4,0) (7,0)--(9,0);
-\foreach \x in {1,2,3,5,6,8,10,11,12}{\fill[ink] (p\x) circle(1.8pt);}
-\foreach \x/\lab in {0/A,4/B,7/C,9/D,12/E,13/A}{
-\fill[rust] (p\x) circle(3.4pt);
-\node[above=.09cm] at (p\x) {$\lab$};}
-\draw[rust,dashed] (9,0)--(12,0) (12,0)--(13,0) (4,0)--(7,0);
-\node[below=.14cm] at (2,0) {\small even, 4};
-\node[below=.14cm] at (5.5,0) {\small link, 3};
-\node[below=.14cm] at (8,0) {\small even, 2};
-\node[below=.14cm] at (10.5,0) {\small link, 3};
-\node[below=.14cm] at (12.7,0) {\small 1};
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.97cm,y=1cm]
+  \draw[ordinary,line width=1.15pt] (0,0)--(4,0) (7,0)--(9,0);
+  \draw[link] (4,0)--(7,0) (9,0)--(12,0) (12,0)--(13,0);
+  \foreach \x in {1,2,3,5,6,8,10,11}
+    \fill (\x,0) circle (1.65pt);
+  \foreach \x/\lab in {0/A,4/B,7/C,9/D,12/E,13/A}{
+    \draw[marked] (\x,0) circle (3.2pt);
+    \node[above=3pt] at (\x,0) {$\lab$};
+  }
+  \foreach \x/\len in {2/4,5.5/3,8/2,10.5/3,12.5/1}
+    \node[below=3pt,font=\small] at (\x,0) {$\len$};
 \end{tikzpicture}
+\caption{Open circles mark the colours along a path. Solid intervals
+form chains and dashed intervals are links. The numbers give interval
+lengths. The four supports are $AB,CD,E,A$, and $M=2+1+1+1+0=5$.}
+\label{fig:intervals}
+\end{figure}
 
-{\small The supports along this path are $AB,CD,E,A$. The baseline is $2+1+1+1+0=5$.}
-\end{center}
+On valid groups, a \emph{resource} is a colour (covering all groups carrying it), a
+link (covering its ends), or a singleton group. Let $a$ be the maximum number of
+groups with disjoint supports and no links between them. Let $t$ be the minimum
+number of resources covering the valid groups.
 
-On valid groups, a resource is a colour (covering all groups carrying it), a link (covering its ends), or a singleton group. Let $a$ be the maximum number of groups with disjoint supports and no links between them. Let $t$ be the minimum number of resources covering the valid groups. We have
+\begin{lemma}[Packing and covering bounds]\label{lem:bounds}
+For the remaining family,
+\begin{equation}\label{eq:bounds}
+    a\le t\le5,\qquad \nu\ge M+a,\qquad \tau\le M+h+t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each resource meets at most one group in a packing, and the five
+colours together cover all valid groups. This proves $a\le t\le5$.
+
+Take all marks of each of $a$ packed groups. With neither end selected, any interval
+supplies $\lfloor L/2\rfloor$ unmarked interior positions. An odd interval retains
+this number with one end selected. Our construction never selects both ends of an
+odd interval, since it links two groups or invalidates a single group. A touched
+even interval has both ends selected and loses exactly one interior position from
+the baseline. Thus a chain of $j$ selected marks loses $j-1$ and gains $j$. Unmarked
+positions have no colour conflicts. This proves the lower bound, including links of
+length one.
+
+Buy the resources of a group cover, adding a singleton for each invalid group. For
+every group identify one covered mark, using one of its purchased colours, a
+purchased link endpoint or any mark at unit cost for a singleton. On a bought link
+of length $2b+1$ use $b+1$ pairs to cover both ends and the interior. On every other
+link use $b$ pairs for its interior. In each chain orient the even intervals away
+from its designated mark. On an interval of length $2b$ use $b$ pairs covering
+everything except the nearer endpoint. Proceeding outwards covers the chain. Each
+pair costs one actual host edge. This proves the upper bound.
+\end{proof}
+
+\subsection{Lifting witnessed cycles}\label{sec:lifting}
+
+Consider each invalid group in turn. If it has a self-link, this link together with
+its chain gives an odd circuit of ordinary adjacencies. Otherwise take the even
+subpath between two marks of the same colour and close it by that colour. In both
+cases adjacent steps have different names. These $h$ cycles are disjoint and each
+costs at most its own interval baselines.
+
+Make a graph $H$ whose vertices are the valid groups, adjacent if they share a
+colour or have a link. Thus $\alpha(H)=a$. For a simple odd cycle of $H$ choose for
+each step a common colour or the link of that pair. Require successive witnesses to
+be distinct, also at closure. Call such a choice a \emph{witnessed cycle}. A
+witnessed triangle uses three distinct resources. Multiple links between the same
+groups can be treated as one, since a simple cycle here uses a pair at most once.
+
+Lift a link by its whole odd interval. Lift a colour by the one edge of $T$ between
+the two marks carrying it. In each visited group join the incoming and outgoing
+marks along the chain. This adds an even length, possibly zero. The walk is simple
+because groups are distinct and intervals have disjoint interiors. Successive steps
+have different host-edge names. Two ordinary steps cannot reuse a host edge, a
+colour is distinct from an ordinary edge, and consecutive colour steps at the same
+mark are distinct by the witness requirement.
+
+If the group cycle has odd length $j$ and lifts to $C$, then
+\begin{equation}\label{eq:lift}
+   \cost(C):=\frac{|C|-1}{2}
+     =\frac{j-1}{2}+
+     \sum_{\text{traversed intervals}}\lfloor L/2\rfloor .
+\end{equation}
+For group-disjoint cycles each interval contributes at most once, even
+after including the cycles from invalid groups. By~\eqref{eq:bounds},
 \[
-                  a\le t\le5,\qquad \nu\ge M+a,\qquad \tau\le M+h+t.       \tag{2}
+    \tau-\nu\le h+t-a,\qquad M+a\le\nu.
 \]
+Thus it suffices to lift $t-a$ additional cycles at a total cost of at
+most $a$ above the baseline. In one case two lifts use disjoint portions
+of a single group. The same calculation applies because the lifts share
+no traversed interval.
 
-\lead{Packing.} Take all marks of each of $a$ packed groups. With neither end selected, any interval supplies $\lfloor L/2\rfloor$ unmarked interior positions. An odd interval retains this number with one end selected. Our construction never selects both ends of an odd interval, since it links two groups or invalidates a single group. A touched even interval has both ends selected and loses exactly one interior position from the baseline. Thus a chain of $j$ selected marks loses $j-1$ and gains $j$. Unmarked positions have no colour conflicts. This proves the lower bound, including links of length one.
+\subsection{A gap of at most one}\label{sec:gap}
+When $a=0$ there are no valid groups and $t=0$. In general, when $t=a$
+the invalid groups alone provide enough cycles.
 
-\lead{Covering.} Buy the resources of a group cover, adding a singleton for each invalid group. For every group identify one covered mark, using one of its purchased colours, a purchased link endpoint or any mark at unit cost for a singleton. On a bought link of length $2b+1$ use $b+1$ pairs to cover both ends and the interior. On every other link use $b$ pairs for its interior. In each chain orient the even intervals away from its designated mark. On an interval of length $2b$ use $b$ pairs covering everything except the nearer endpoint. Proceeding outwards covers the chain. Each pair costs one actual host edge. This proves the upper bound.
-\newpage
-\sect{3\quad Lifting cycles of groups}
-\lead{The invalid groups.} A self-link together with its chain gives an odd circuit of ordinary adjacencies. Otherwise take the even subpath between two marks of the same colour and close it by that colour. In both cases adjacent steps have different names. These $h$ cycles are disjoint and each costs at most its own interval baselines.
+\begin{lemma}\label{lem:gap}
+If $t=a+1$, there is a witnessed odd cycle on at most $2a+1$ groups.
+\end{lemma}
+\begin{proof}
+If a clique of $H$ has no common resource, take an inclusion-minimal such clique. It
+has size at least three. At size three the three pairs necessarily use distinct
+witnesses. At larger size each subclique omitting one vertex has a witnessing
+colour. Different omissions require different colours. Take any three vertices and
+for each pair use the colour omitting the third.
 
-\lead{Valid groups.} Make a graph $H$ whose vertices are the valid groups, adjacent if they share a colour or have a link. Thus $\alpha(H)=a$. For a simple odd cycle of $H$ choose for each step a common colour or the link of that pair. Require successive witnesses to be distinct, also at closure. Call such a choice a witnessed cycle. A witnessed triangle uses three distinct resources. Multiple links between the same groups can be treated as one, since a simple cycle here uses a pair at most once.
+Otherwise every clique is covered by one resource and
+$t=\theta(H)>a$. Consequently
+$\chi(\overline{H})=\theta(H)>\alpha(H)=\omega(\overline{H})$.
+By the strong perfect graph theorem~\cite{SPGT}, $H$ contains an odd
+hole or odd antihole. An antihole of odd length $j\ge7$ has $j$ distinct maximum
+cliques of size $(j-1)/2$, from the maximum independent sets of the $j$-cycle. Each
+needs a different colour, impossible with five. An antihole of length five is a
+hole. On a hole consecutive witnesses must differ, and the length is at most $2a+1$
+by taking alternate vertices.
+\end{proof}
 
-Lift a link by its whole odd interval. Lift a colour by the one edge of $T$ between the two marks carrying it. In each visited group join the incoming and outgoing marks along the chain. This adds an even length, possibly zero. The walk is simple because groups are distinct and intervals have disjoint interiors. Successive steps have different host-edge names. Two ordinary steps cannot reuse a host edge, a colour is distinct from an ordinary edge, and consecutive colour steps at the same mark are distinct by the witness requirement.
+By~\eqref{eq:lift}, the extra cost of this cycle is at most $a$.
 
-If the group cycle has odd length $j$, the cost of its lift is precisely
-\[
-                 (j-1)/2+\sum_{\text{traversed intervals}}\lfloor L/2\rfloor .
-\]
-For group-disjoint cycles these baselines are charged at most once, including the invalid-group cycles. By (2) we need at most $h+t-a$ cycles in total. Hence we seek $t-a$ additional cycles at extra cost at most $a$. In one case two lifts use separate portions of a single group. Their costs still add as above when they share no traversed interval.
+% ----- The packing-one case -----
+\section{Two cycles when the group packing is one}\label{sec:split}
 
-\lead{A gap of one.} If $t=a$ nothing more is needed. Suppose $t=a+1$. If a clique of $H$ has no common resource, take an inclusion-minimal such clique. It has size at least three. At size three the three pairs necessarily use distinct witnesses. At larger size each subclique omitting one vertex has a witnessing colour. Different omissions require different colours. Take any three vertices and for each pair use the colour omitting the third.
+Suppose $a=1$ and $t\ge3$. All valid groups conflict pairwise. Pad the colour names
+to five if necessary. A one-colour group would force $t\le2$, since its colour
+covers all but at most two groups linked to it, and these can be covered together.
+Thus each support has size at least two. If $t\ge4$, all ten pairs of colours must
+occur as supports, else the other three colours cover all groups. Each pair is
+disjoint from three others, requiring three links, impossible. Hence $t=3$.
 
-Otherwise $t=\theta(H)>a$. By the strong perfect graph theorem and perfection of complements, $H$ contains an odd hole or odd antihole. An antihole of odd length $j\ge7$ has $j$ distinct maximum cliques of size $(j-1)/2$, from the maximum independent sets of the $j$-cycle. Each needs a different colour, impossible with five. An antihole of length five is a hole. On a hole consecutive witnesses must differ, and the length is at most $2a+1$ by taking alternate vertices. This gives the required lift. If $a=0$ there are no valid groups and $t=0$.
-\newpage
-\sect{4\quad Two cycles when the packing is one}
-Suppose $a=1$ and $t\ge3$. All valid groups conflict pairwise. Pad the colour names to five if necessary. A one-colour group would force $t\le2$, since its colour covers all but at most two groups linked to it, and these can be covered together. Thus each support has size at least two. If $t\ge4$, all ten pairs of colours must occur as supports, else the other three colours cover all groups. Each pair is disjoint from three others, requiring three links, impossible. Hence $t=3$.
+Two witnessed triangles cost two above the baselines, but $a=1$. We will save one
+unit by skipping a positive even interval. Call a group \emph{long} if it has at
+least two marked positions. Skipping part of such a chain, or leaving it unused,
+saves at least one.
 
-Two witnessed triangles cost two above the baselines, but $a=1$. We will save one unit by skipping a positive even interval. Call a group long if it has at least two marked positions. Skipping part of such a chain, or leaving it unused, saves at least one.
+\subsection{Two forced links at one group}\label{sec:forced}
 
-\lead{Two forced links at a group.} Suppose two distinct groups $U,V$ each have support disjoint from that of $G$. Their forced links meet opposite ends of $G$. Every mark of $G$ has two ordinary adjacencies, hence carries only one colour. There are distinct colours $X,Y$ of $G$ appearing in distinct further groups $J,K$, respectively. Indeed, if the bipartite incidence graph of colours of $G$ with these further groups has no two disjoint edges, its edges have a common endpoint, or there are none. A common colour covers all but $U,V$. A common group leaves at most four groups, since every further group must meet $G$ in colour. Either gives $t\le2$.
+Here $G$ denotes a group. Suppose two distinct groups $U,V$ each have support
+disjoint from that of $G$. Their forced links meet opposite ends of $G$. Every mark
+of $G$ has two ordinary adjacencies, hence carries only one colour. There are
+distinct colours $X,Y$ of $G$ appearing in distinct further groups $J,K$,
+respectively. Indeed, if the bipartite incidence graph of colours of $G$ with these
+further groups has no two disjoint edges, its edges have a common endpoint, or there
+are none. A common colour covers all but $U,V$. A common group leaves at most four
+groups, since every further group must meet $G$ in colour. Either gives $t\le2$.
 
-Name the ends so that $X$ comes before $Y$ starting from $U$. Use $G,U,J$ via the link, any witness between $U,J$, and $X$. Use $G,V,K$ similarly with $Y$. The two lifts use disjoint ends of $G$ and skip the interval or intervals between $X$ and $Y$.
+Name the ends so that $X$ comes before $Y$ starting from $U$. Use $G,U,J$ via the
+link, any witness between $U,J$, and $X$. Use $G,V,K$ similarly with $Y$. The two
+lifts use disjoint ends of $G$ and skip the interval or intervals between $X$ and
+$Y$. See Figure~\ref{fig:split}.
 
-\begin{center}
-\begin{tikzpicture}[scale=.92,thick]
-\draw[pine,line width=1.4pt] (0,0)--(3,0)--(1.5,1.25)--cycle;
-\draw[rust,line width=1.4pt] (6,0)--(9,0)--(7.5,1.25)--cycle;
-\draw[ink,densely dashed] (3,0)--(6,0);
-\foreach \x/\lab in {0/U,1.3/{},3/X,6/Y,7.7/{},9/V}{\fill[ink](\x,0)circle(2.8pt);}
-\foreach \x/\lab in {0/U,3/X,6/Y,9/V}{\node[below=.04cm] at (\x,0){$\lab$};}
-\node[above] at (1.5,1.25){$J$};\node[above] at (7.5,1.25){$K$};
-\node[above=.05cm] at (4.5,0){\small skipped};
-\draw[ink,thin] (1.3,-.42)--(1.3,-.58)--(7.7,-.58)--(7.7,-.42);
-\node[below] at (4.5,-.58){\small one group $G$};
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.08cm,y=.95cm]
+  \draw[ordinary] (0,0)--(1.6,1.23)--(3.2,0)--cycle;
+  \draw[ordinary] (6.4,0)--(8,1.23)--(9.6,0)--cycle;
+  \draw[link] (3.2,0)--(6.4,0) node[midway,above=3pt,black,font=\small]{omitted};
+  \foreach \x/\lab in {0/U,3.2/X,6.4/Y,9.6/V}{
+    \fill (\x,0) circle (2pt);
+    \node[below=2pt] at (\x,0) {$\lab$};
+  }
+  \foreach \x/\lab in {1.6/J,8/K}{
+    \fill (\x,1.23) circle (2pt);
+    \node[above=1pt] at (\x,1.23) {$\lab$};
+  }
+  \foreach \x in {1.35,8.25} \draw[marked] (\x,0) circle (2.5pt);
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt},thin]
+    (1.35,-.54)--(8.25,-.54) node[midway,below=5pt,font=\small]{group $G$};
 \end{tikzpicture}
-\end{center}
+\caption{The two lifts enter opposite ends of $G$. The marks carrying
+$X$ and $Y$ are distinct, so the omitted segment contains at least one
+positive even interval.}
+\label{fig:split}
+\end{figure}
 
-\lead{The remaining configurations.} Disjointness of supports is now a matching. Let $R$ be the graph on the five colour names whose edges are the two-element supports present. Every independent triple of $R$ occurs as a support, since otherwise the complementary two colours cover all groups. A string such as $ACD$ denotes a group of exactly that support. Different strings used below are different groups. Two distinct host edges occur together on at most one label. Three host edges occurring in pairs on three different labels are impossible. Pairwise intersecting edges either form a triangle themselves or are concurrent, in which case the three labels produce a $K_4$.
-\newpage
-\sect{5\quad Locating an unused interval}
-\lead{Two disjoint edges of $R$.} Name them $AB,CD$ and write $E$ for the fifth colour. Every other edge must meet both because support-disjointness is a matching. For each of the six pairs $P$ on $A,B,C,D$, choose $P^*$ of type $P$ if present, and of type $P\cup\{E\}$ otherwise. The latter is available by the independent-triple observation.
+\Needspace{9\baselineskip}
+\subsection{Disjoint supports forming a matching}
 
-For opposite pairs $P,Q$ use the link between $P^*,Q^*$ if either has size two, or $E$ otherwise. With any third pair $X$, these groups form a witnessed triangle using that resource and the two letters of $X$, one shared with each opposite pair. The other three groups also form such a triangle, since they contain another opposite pair.
+We may now assume that the graph joining groups with disjoint supports is a
+matching. Let $R$ be the graph on the five colour names whose edges are the
+two-element supports present. Every independent triple of $R$ occurs as a support,
+since otherwise the complementary two colours cover all groups. A string such as
+$ACD$ denotes a group of exactly that support. Different strings used below are
+different groups. Two distinct host edges occur together on at most one label. Three
+host edges occurring in pairs on three different labels are impossible. Pairwise
+intersecting edges either form a triangle themselves or are concurrent, in which
+case the three labels produce a $K_4$.
 
-At least one of the six representatives is long. Otherwise four host edges would occur in pairs on six distinct labels, contrary to the host observation. If $AB$ or $CD$ is long, say $AB$, name $A$ at the end linked to $CD$. Use $AB,CD,AC^*$ and the complementary triple. This skips the whole even interval of $AB$.
+\paragraph{Two disjoint edges of $R$.} Name them $AB,CD$ and write $E$ for the fifth
+colour. Every other edge must meet both because support-disjointness is a matching.
+For each of the six pairs $P$ on $A,B,C,D$, choose $P^*$ of type $P$ if present, and
+of type $P\cup\{E\}$ otherwise. The latter is available by the independent-triple
+observation.
 
-Otherwise take a long cross group $AC^*$, relabelling within pairs. Let $Z$ witness its step to $BD^*$ as above. There are three possible contacts at $AC^*$, from $A,C,Z$. Every pair can be used as follows.
-\begin{center}
+For opposite pairs $P,Q$ use the link between $P^*,Q^*$ if either has size two, or
+$E$ otherwise. With any third pair $X$, these groups form a witnessed triangle using
+that resource and the two letters of $X$, one shared with each opposite pair. The
+other three groups also form such a triangle, since they contain another opposite
+pair.
+
+At least one of the six representatives is long. Otherwise four host edges would
+occur in pairs on six distinct labels, contrary to the host observation. If $AB$ or
+$CD$ is long, say $AB$, name $A$ at the end linked to $CD$. Use $AB,CD,AC^*$ and the
+complementary triple. This skips the whole even interval of $AB$.
+
+Otherwise take a long cross group $AC^*$, relabelling within pairs. Let $Z$ witness
+its step to $BD^*$ as above. There are three possible contacts at $AC^*$, from
+$A,C,Z$. Table~\ref{tab:contacts} exhibits a choice for each pair of contacts.
+
+\begin{table}[htbp]
+\centering
+\caption{Pairs of witnessed triangles for the three possible contact pairs at $AC^*$.}
+\label{tab:contacts}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{16pt}
 \begin{tabular}{ccc}
 \toprule
 Contacts & First triangle & Second triangle\\\midrule
@@ -169,75 +452,192 @@ $A,Z$&$AC^*,BD^*,AD^*$&$AB,CD,BC^*$\\
 $C,Z$&$AC^*,BD^*,BC^*$&$AB,CD,AD^*$\\
 \bottomrule
 \end{tabular}
-\end{center}
-Of three positions on a nontrivial chain, even allowing coincidences, some two fail to span the whole chain. Choosing them saves a unit.
+\end{table}
 
-\lead{All edges of $R$ intersect.} A pairwise intersecting family of two-sets is a triangle, a star or empty. In the following cases every triple-type group used is independent in $R$ and hence present.
+Of three positions on a nontrivial chain, even allowing coincidences, some two fail
+to span the whole chain. Choosing them saves a unit.
 
-\emph{Triangle $AB,AC,BC$.} Some pair group, say $AB$, is long by the host observation. Name $A$ at its end linked to $CDE$. Take $AB,CDE,AC$ using the link and $C,A$, saving the interval in $AB$. Take $BC,ADE,BDE$ using the link and $D,B$.
+\paragraph{Pairwise intersecting edges of $R$.} A pairwise intersecting family of
+two-sets is a triangle, a star or empty. In the following cases every triple-type
+group used is independent in $R$ and hence present.
 
-\emph{Star containing $AB,AC$.} The group $CDE$ has a link to $AB$. Its linked end cannot carry three colours, so the group is long and that end carries only one colour. Choose $U$ from $BCD,BCE$ containing it, and call the other $V$. Use $AB,CDE,U$ via the link, that end colour and $B$, saving the traversal of $CDE$. Use $AC,BDE,V$ via the link and $B,C$.
+\casehead{Triangle $AB,AC,BC$} Some pair group, say $AB$, is long by the host
+observation. Name $A$ at its end linked to $CDE$. Take $AB,CDE,AC$ using the link
+and $C,A$, saving the interval in $AB$. Take $BC,ADE,BDE$ using the link and $D,B$.
 
-\emph{Only $AB$.} Name $C$ at the linked end of $CDE$ as above. Use $AB,CDE,BCD$ via the link and $C,B$, and $ACD,ACE,BDE$ via $A,E,D$.
+\casehead{Star containing $AB,AC$} The group $CDE$ has a link to $AB$. Its linked
+end cannot carry three colours, so the group is long and that end carries only one
+colour. Choose $U$ from $BCD,BCE$ containing it, and call the other $V$. Use
+$AB,CDE,U$ via the link, that end colour and $B$, saving the traversal of $CDE$. Use
+$AC,BDE,V$ via the link and $B,C$.
 
-\emph{Empty.} Use $ACD,ACE,BDE$ and $ABD,ABC,CDE$ via $A,E,D$ and $A,C,D$. Four triples remain. At most three triples can each occupy just one mark, since they would use three distinct colour pairs each among ten available, without repetition. Thus one unused group is long.
-\newpage
-\sect{6\quad The finite part of the proof}
+\casehead{Only $AB$} Name $C$ at the linked end of $CDE$ as above. Use $AB,CDE,BCD$
+via the link and $C,B$, and $ACD,ACE,BDE$ via $A,E,D$.
 
-It remains to consider $a\ge2$ and $t\ge a+2$. Here is the entire finite lemma. An instance has arbitrarily many groups with nonempty, possibly repeated supports on five colours and links of maximum degree two. All terminology is as on pages 3--4. The cycles in the conclusion are witnessed and group-disjoint.
-\begin{center}
-\begin{tabular}{ccl}
+\casehead{Empty} Use $ACD,ACE,BDE$ and $ABD,ABC,CDE$ via $A,E,D$ and $A,C,D$. Four
+triples remain. At most three triples can each occupy just one mark, since they
+would use three distinct colour pairs each among ten available, without repetition.
+Thus one unused group is long.
+
+In every case the two cycles are disjoint after lifting and omit at
+least one unit of the baseline. Their combined extra cost is therefore
+at most $2-1=1=a$.
+
+% ----- Certificate and conclusion -----
+\section{The finite group lemma}\label{sec:finite}
+
+It remains to consider $a\ge2$ and $t\ge a+2$. The next lemma concerns
+only the supports and links of Section~\ref{sec:groups}.
+
+\begin{lemma}[Five colours]\label{lem:finite}
+Consider any finite family of groups with nonempty, possibly repeated
+supports on five colours. Suppose that the graph of links has maximum
+degree at most two. Each row of Table~\ref{tab:finite} holds under the
+two bounds in that row. The cycles in the conclusion are witnessed and
+group-disjoint.
+\end{lemma}
+
+\begin{table}[htbp]
+\centering
+\caption{The three implications verified by the certificate.}
+\label{tab:finite}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}ccl@{}}
 \toprule
-Packing at most & Cover at least & Conclusion\\\midrule
+Packing $a\le p$ & Cover $t\ge q$ & Conclusion\\
+\midrule
 2 & 4 & Two triangles\\
 2 & 5 & Impossible\\
 3 & 5 & Two triangles or a triangle and a pentagon\\
 \bottomrule
 \end{tabular}
-\end{center}
-Thus the possible gaps here are exactly two whenever the case occurs. The extra costs are at most $1+1=2$ or $1+2=3$, respectively, within budget.
+\end{table}
 
-\lead{Coverage argument.} A record specifies exact supports for distinct groups, and a subset of the links known to be present. An embedding in a hypothetical counterexample may have additional groups and links. Write $p,q$ for the two bounds in a row.
+\begin{proof}[Computer-assisted proof of Lemma~\ref{lem:finite}]
+A record specifies exact supports for distinct groups, and a subset of the links
+known to be present. An embedding in a hypothetical counterexample may have
+additional groups and links. Write $p,q$ for the two bounds in a row.
 
-For $q=4$, rename colours so the colours occurring as singleton supports are the first $k$, with $0\le k\le5$. Start with a representative for each of those supports and each pair among the other $5-k$ colours. Each such pair is necessary because the complementary three colours cannot cover everything, and neither singleton is available. For $q=5$, start with five singleton supports. Absence of one would allow the other four colours to cover all groups. Initially record no links.
+For $q=4$, rename colours so the colours occurring as singleton supports are the
+first $k$, with $0\le k\le5$. Start with a representative for each of those supports
+and each pair among the other $5-k$ colours. Each such pair is necessary because the
+complementary three colours cannot cover everything, and neither singleton is
+available. For $q=5$, start with five singleton supports. Absence of one would allow
+the other four colours to cover all groups. Initially record no links.
 
-\lead{Branching rules.} The certificate uses only the following deductions.
-\begin{itemize}\setlength\itemsep{.22em}
-\item \textbf{I.} If $p+1$ groups have disjoint supports and no recorded mutual link, some link among them must be present. Branch on every pair with both current degrees below two. No such pair means the record is impossible.
-\item \textbf{C.} Given a cover of the recorded groups costing less than $q$, a new group must avoid all colours paid for by this cover. Otherwise the same cover works globally. Append a distinct group of every possible nonempty support avoiding the paid colours, in separate branches, respecting only the singleton restriction. Duplicate supports are allowed.
-\item \textbf{T, P.} Exhibit the cycles allowed by the corresponding row. Additional links or groups cannot invalidate them. These leaves are forbidden in the impossibility row.
-\end{itemize}
+The certificate uses the following branching and termination rules.
+\begin{description}[font=\normalfont\bfseries,leftmargin=3.5em,labelwidth=3em]
+\item[I.] If $p+1$ groups have disjoint supports and no recorded mutual link, some
+link among them must be present. Branch on every pair with both current degrees
+below two. No such pair means the record is impossible.
+\item[C.] Given a cover of the recorded groups costing less than $q$, a new group
+must avoid all colours paid for by this cover. Otherwise the same cover works
+globally. Append a distinct group of every possible nonempty support avoiding the
+paid colours, in separate branches, respecting only the singleton restriction.
+Duplicate supports are allowed.
+\item[T, P.] Exhibit the cycles allowed by the corresponding row. Additional links
+or groups cannot invalidate them. These leaves are forbidden in the impossibility
+row.
+\end{description}
 
-Every embedding must continue into a child, and every leaf contradicts such an embedding. The supplied finite trees therefore prove the lemma. The greatest number of groups in a record is ten. This is an output of the proof, never an assumption about the instance.
+Every embedding must continue into a child, and every leaf contradicts such an
+embedding. The supplied finite trees therefore prove the lemma. The greatest number
+of groups in a record is ten. This is an output of the proof, never an assumption
+about the instance.
 
-\lead{Certificate.} The compressed file \texttt{certificate/groups.cert.gz} contains eight preorder trees, six for the first row and one for each remaining row. The standalone C++ checker verifies every deduction and every required child on 912,210 nodes. The writer regenerates the same bytes after decompression. A second Python proof for the last row uses 47,577 nodes. See the bundle for formats, commands and logs. Together with (1)--(2) this proves the positive assertion.\fin
-\newpage
-\sect{7\quad Three repeated reds and two heavy blues}
+The compressed file \texttt{certificate/groups.cert.gz} contains eight preorder
+trees, six for the first row and one for each remaining row. The standalone C++
+checker verifies every deduction and every required child on 912,210 nodes. The
+writer regenerates the same bytes after decompression. A second Python proof for the
+last row uses 47,577 nodes.
+\end{proof}
 
-Here is a connected family using all five exceptions. In each of three blocks start with a main seven-wheel. Write its hub as $h_i$ and its rim in cyclic order starting with $v$. The edge $r_i=h_i v$ is red. Also colour red the five main rim edges not incident with $v$. All remaining edges are blue.
+\begin{proof}[Proof of the positive assertion of Theorem~\ref{thm:main}]
+The $h$ invalid groups supply $h$ disjoint odd cycles.
+Section~\ref{sec:gap} and Lemma~\ref{lem:gap} handle $t-a\le1$,
+and Section~\ref{sec:split} handles $a=1$ with $t\ge3$.
+Otherwise $2\le a\le t-2$ and $t\le5$. Lemma~\ref{lem:finite}
+excludes $(a,t)=(2,5)$. At $(2,4)$ the two triangles cost $1+1=2$
+above the baseline. At $(3,5)$ the two cycles cost at most $1+2=3$.
 
-For block $i$ add $s_i\ge2$ further seven-wheels with rim starting $h_i,v$. Their only shared edge within that block is $r_i$. All their rim edges are red and spokes blue. Use fresh vertices elsewhere. Join blocks 1 and 2 by identifying the blue spokes at $v$ of their respective first added wheels. Likewise join blocks 2 and 3 using the second added wheel of block 2 and the first of block 3. In both identifications align $v$ with $v$. These are successive gluings along an edge, with no other identifications.
+Thus in every case there are at least $h+t-a$ disjoint cycles with
+total cost at most $M+a$. Apply~\eqref{eq:bounds} and
+Lemma~\ref{lem:budget}, then restore the components and labels removed
+in Section~\ref{sec:paths}.
+\end{proof}
 
-An edge gluing creates no new triangle and no new $K_4$ or $W_5$. The last two are 3-connected, so cannot have vertices on both sides of a two-vertex separator. Each wheel itself meets the exclusions. Every triangle has exactly one red edge. The three reds $r_i$ have multiplicities $s_i+2$. The two joined blue spokes each have multiplicity four. No other edge is used more than twice. All five are forced into $S$. The interaction graph is connected and contains claws.
+% ----- Examples and the sharpness assertion -----
+\section{Examples with three repeated red bases}\label{sec:examples}
 
-Put $w=3+\sum_i s_i$ and index wheel triangles $0,\ldots,6$ by the starting rim position, starting at zero. Then
+\subsection{A connected family using all five exceptions}\label{sec:wheels}
+
+In each of three blocks start with a main seven-wheel. Write its hub as $h_i$ and
+its rim in cyclic order starting with $v$. The edge $r_i=h_i v$ is red. Also colour
+red the five main rim edges not incident with $v$. All remaining edges are blue.
+
+For block $i$ add $s_i\ge2$ further seven-wheels with rim starting $h_i,v$. Their
+only shared edge within that block is $r_i$. All their rim edges are red and spokes
+blue. Use fresh vertices elsewhere. Join blocks 1 and 2 by identifying the blue
+spokes at $v$ of their respective first added wheels. Likewise join blocks 2 and 3
+using the second added wheel of block 2 and the first of block 3. In both
+identifications align $v$ with $v$. These are successive gluings along an edge, with
+no other identifications.
+
+An edge gluing creates no new triangle and no new $K_4$ or $W_5$. The last two are
+3-connected, so cannot have vertices on both sides of a two-vertex separator. Each
+wheel itself meets the exclusions. Every triangle has exactly one red edge. The
+three reds $r_i$ have multiplicities $s_i+2$. The two joined blue spokes each have
+multiplicity four. No other edge is used more than twice. All five are forced into
+$S$. The interaction graph is connected and contains claws.
+
+Put $w=3+\sum_i s_i$ and index wheel triangles $0,\ldots,6$ by the starting rim
+position, starting at zero. Then
 \[
        |\F|=7w,\qquad \nu=3w,\qquad \tau=3w+3,\qquad \mu(Q)=3w+3 .
 \]
-Here the blue root $Q$ has blue edges as vertices and selected triangles as edges joining their blue edges. It contains a seven-cycle from each added wheel.
-\begin{itemize}\setlength\itemsep{.2em}
-\item Each wheel permits at most three triangles. In a main wheel take $1,3,5$ and in each added wheel $2,4,6$. The choices avoid all common edges.
-\item The seven labels of each main wheel need at least four cover edges locally. In each added wheel labels $2$ through $6$ need at least three. The sets of host edges available to these requirements are pairwise disjoint. Take all $r_i$ and the spokes at $2,4,6$ in every wheel to attain the sum.
-\item With red conflicts ignored the seven main labels form a path in the blue interaction graph, permitting $0,2,4,6$. Added wheels still permit only three and their previous choices remain compatible.
-\end{itemize}
-A concrete transfer uses the three main seven-cycles plus $3(w-3)$ isolated edges on unused labels. At $s_1=s_2=s_3=2$ there are 56 host vertices, 118 edges and 63 triangles, with $(\nu,\tau,\mu(Q))=(27,30,30)$. See \texttt{examples/books.py}.
+Here the \emph{blue root} $Q$ has blue edges as vertices and selected triangles as
+edges joining their blue edges. It contains a seven-cycle from each added wheel.
 
-\lead{Another test.} The program \texttt{examples/three\_books.py} gives a 53-triangle host with red multiplicities $4,4,3$ and blue root $C_{20}\cup C_{33}$. Its interaction graph contains a subdivision of $K_4$ with every edge replaced by an odd path. A transfer is $C_{11}\cup C_7\cup16K_2$, giving $(\nu,\tau)=(24,26)$ while $\mu(Q)=26$.
-\newpage
-\sect{8\quad Why six exceptions can fail}
-We reuse the 23-triangle witness of the preceding private audit. Its role here is to bound the new theorem. List the triangles in cyclic order and form the host by taking the union of their edges. The third entry in each column gives the unique red edge of that label. All other edges are blue.
-\begin{center}\small
-\begin{tabular}{rll@{\hspace{1.4em}}rll@{\hspace{1.4em}}rll}
+\begin{itemize}\setlength\itemsep{.2em}
+\item Each wheel permits at most three triangles. In a main wheel take $1,3,5$ and
+in each added wheel $2,4,6$. The choices avoid all common edges.
+\item The seven labels of each main wheel need at least four cover edges locally. In
+each added wheel labels $2$ through $6$ need at least three. The sets of host edges
+available to these requirements are pairwise disjoint. Take all $r_i$ and the spokes
+at $2,4,6$ in every wheel to attain the sum.
+\item With red conflicts ignored the seven main labels form a path in the blue
+interaction graph, permitting $0,2,4,6$. Added wheels still permit only three and
+their previous choices remain compatible.
+\end{itemize}
+
+A concrete transfer uses the three main seven-cycles plus $3(w-3)$ isolated edges on
+unused labels. At $s_1=s_2=s_3=2$ there are 56 host vertices, 118 edges and 63
+triangles, with $(\nu,\tau,\mu(Q))=(27,30,30)$. See \texttt{examples/books.py}.
+
+\subsection{A host with an odd subdivision}\label{sec:53}
+
+The program \texttt{examples/three\_books.py} gives a 53-triangle host with red
+multiplicities $4,4,3$ and blue root $C_{20}\cup C_{33}$. Its interaction graph
+contains a subdivision of $K_4$ with every edge replaced by an odd path. A transfer
+is $C_{11}\cup C_7\cup16K_2$, giving $(\nu,\tau)=(24,26)$ while $\mu(Q)=26$.
+
+\section{Sharpness at six exceptional edges}\label{sec:six}
+
+\begin{proof}[Proof of the sharpness assertion of Theorem~\ref{thm:main}]
+We use the 23-triangle example from an earlier audit.
+Table~\ref{tab:host} specifies the host by listing its triangles in
+cyclic order. Take the union of their edges, colour the indicated
+edges red and all remaining edges blue.
+
+\begin{table}[htbp]
+\centering
+\caption{The 23 labels and their red edges. The host vertices are numbered from 0 to 14.}
+\label{tab:host}
+\small
+\renewcommand{\arraystretch}{1.11}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rll@{\hspace{1.4em}}rll@{\hspace{1.4em}}rll@{}}
 \toprule
 $i$ & Triangle & Red & $i$ & Triangle & Red & $i$ & Triangle & Red\\
 \midrule
@@ -251,48 +651,172 @@ $i$ & Triangle & Red & $i$ & Triangle & Red & $i$ & Triangle & Red\\
 7 & 7,8,9 & 7,8 & 15 & 0,1,3 & 0,1 & & &\\
 \bottomrule
 \end{tabular}
-\end{center}
-\lead{Host check.} Checking the $\binom{15}3=455$ triples gives exactly the displayed triangles. For each open neighbourhood and each of its vertices, five successive neighbour expansions within that neighbourhood do not return to the start. This excludes a triangle or pentagon in each neighbourhood, and hence $K_4,W_5$ in the host. These finite loops are in \texttt{examples/verify23.py}. There are 17 red and 23 blue edges.
+\end{table}
 
-\begin{minipage}[c]{.40\linewidth}
+Checking the $\binom{15}3=455$ triples gives exactly the displayed triangles. For
+each open neighbourhood and each of its vertices, five successive neighbour
+expansions within that neighbourhood do not return to the start. This excludes a
+triangle or pentagon in each neighbourhood, and hence $K_4,W_5$ in the host. These
+finite loops are in \texttt{examples/verify23.py}. There are 17 red and 23 blue
+edges.
+
+\begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=.91]
-\foreach \i in {0,...,22}{\coordinate (a\i) at (90-360*\i/23:2.19);}
-\foreach \i [evaluate=\i as \k using {int(mod(\i+1,23))}] in {0,...,22}{\draw[pine,line width=1.0pt] (a\i)--(a\k);}
-\foreach \i/\j in {0/15,1/14,7/17,8/16,12/19,13/18}{\draw[rust,line width=.8pt] (a\i)--(a\j);}
-\foreach \i in {0,...,22}{\fill[ink] (a\i) circle(1.8pt);\node[font=\scriptsize] at (90-360*\i/23:2.5) {\i};}
+\begin{minipage}[c]{.42\linewidth}
+\centering
+\begin{tikzpicture}
+  \foreach \i in {0,...,22}
+    \coordinate (a\i) at (90-360*\i/23:2.35);
+  \foreach \i [evaluate=\i as \k using {int(mod(\i+1,23))}] in {0,...,22}
+    \draw[ordinary] (a\i)--(a\k);
+  \foreach \i/\j in {0/15,1/14,7/17,8/16,12/19,13/18}
+    \draw[link] (a\i)--(a\j);
+  \foreach \i in {0,...,22}{
+    \fill (a\i) circle (1.8pt);
+    \node[font=\footnotesize] at (90-360*\i/23:2.73) {\i};
+  }
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[c]{.58\linewidth}
-The blue conflicts are exactly the consecutive pairs of the $23$-cycle. The six repeated red edges give the chords
+\begin{minipage}[c]{.53\linewidth}
+\small
+The solid rim records blue conflicts. The six dashed chords record
+repeated red edges and join the following pairs of labels.
 \[
-\begin{gathered}
- (0,15),\ (1,14),\ (7,17),\\
- (8,16),\ (12,19),\ (13,18).
-\end{gathered}
+\begin{array}{lll}
+(0,15) & (1,14) & (7,17)\\[2pt]
+(8,16) & (12,19) & (13,18)
+\end{array}
 \]
-Taking these six host edges as $S$ leaves ordinary degree two. Five cannot suffice since each can remove an adjacency at only two of the twelve degree-three labels.
+Every odd cycle meets every other odd cycle, although the gap
+$\tau-\nu$ equals two.
 \end{minipage}
+\caption{The interaction graph of the host in Table~\ref{tab:host}.}
+\label{fig:23}
+\end{figure}
 
-\lead{Counts.} Every host edge covers at most two labels. Twelve alternating rim pairs cover all, giving $\tau=12$. Positions $1,3,5,7,9,11,13,16,19,22$ pack. An independent eleven on the rim must have one gap of three and ten gaps of two. The checker tests each of the 23 possible rotations and finds a blocking chord. Hence $\nu=10$.
+The blue conflicts form a $23$-cycle and the six repeated red
+edges give the chords in Figure~\ref{fig:23}. Taking those six host
+edges as $S$ leaves ordinary degree two. Five cannot suffice since each
+can remove an adjacency at only two of the twelve degree-three labels.
 
-\lead{Obstruction.} For each subset of the six chords there are exactly two even-degree completions by rim edges. Choose the last rim edge or omit it, then force successive edges by degree parity. The last parity equation is automatic. The two completions differ by the whole odd rim, so precisely one has odd size. The checker verifies pairwise intersection of the vertex supports of these 64 odd completions. This includes every odd cycle.
+Every host edge covers at most two labels. Twelve alternating rim pairs cover all,
+giving $\tau=12$. Positions $1,3,5,7,9,11,13,16,19,22$ pack. An independent eleven
+on the rim must have one gap of three and ten gaps of two. The checker tests each of
+the 23 possible rotations and finds a blocking chord. Hence $\nu=10$.
 
-The interaction graph is triangle-free. In any labelled transfer three incident root edges would give a triangle of labels. Thus a candidate root has maximum degree two, and each component contributes zero to $b-\mu$ except an odd cycle, contributing one. Gap two would require two vertex-disjoint odd cycles of labels. The intersection test rules them out.\fin
-\newpage
-\sect{9\quad Comparison and construction}
+For each subset of the six chords there are exactly two even-degree completions by
+rim edges. Choose the last rim edge or omit it, then force successive edges by
+degree parity. The last parity equation is automatic. The two completions differ by
+the whole odd rim, so precisely one has odd size. The checker verifies pairwise
+intersection of the vertex supports of these 64 odd completions. This includes every
+odd cycle.
 
-\lead{A known sufficient condition.} A theorem of Sewell and Trotter, in the form stated by Schrijver on page 3 of \emph{Strong t-perfection of bad-$K_4$-free graphs}, applies when $T$ has no totally odd subdivision of $K_4$ as a subgraph. In such a subdivision every edge is replaced by an odd path. Under the exclusion, $\alpha(T)$ is the minimum cost of covering the vertices by singletons, edges and odd cycles at respective costs $1,1,(|C|-1)/2$.
+The interaction graph is triangle-free. In any labelled transfer three incident root
+edges would give a triangle of labels. Thus a candidate root has maximum degree two,
+and each component contributes zero to $b-\mu$ except an odd cycle, contributing
+one. Gap two would require two vertex-disjoint odd cycles of labels. The
+intersection test rules them out.
+\end{proof}
 
-This implies our transfer conclusion under that exclusion. If two odd cycles overlap, keep one and replace the other by a matching missing a shared vertex. If an odd cycle has a chord, take the shorter odd subcycle formed with the chord and pair the remaining vertices along their path. Both operations preserve cost and coverage, and terminate by decreasing the total length of cycles. The resulting triangles already give cliques. Every longer remaining cycle has length at least seven and can be covered by cliques at one extra unit. Hence at least $\theta(T)-\alpha(T)$ such cycles occur within budget (1). This part is a known corollary.
+\section{Comparison and construction}\label{sec:comparison}
 
-\lead{Where that argument fails.} In the 53-triangle example on page 8, restrict to the twenty labels of the first blue circuit. Their interaction graph is $C_{20}$ with diameters $0$--$10$ and $5$--$15$ in cyclic order. The four rim segments of length five and those diameters give a totally odd subdivision. The only independent tens on the rim are the two alternating sets, each blocked by a diameter. The nine even positions other than $0$ pack. Thus $\alpha=9$.
+\subsection{A circuit-cover theorem}
+A theorem of Sewell and Trotter~\cite{ST}, in the formulation given
+on page~3 of Schrijver's manuscript~\cite{Schrijver}, applies when
+$T$ has no totally odd subdivision of $K_4$ as a subgraph. In such a
+subdivision each edge is replaced by an odd path. Under this exclusion,
+$\alpha(T)$ equals the minimum cost of covering the vertices by
+singletons, edges and odd cycles at respective costs $1,1,(|C|-1)/2$.
 
-Every odd cycle uses exactly one diameter by parity, so has length eleven. Any two meet. A minimum circuit cover can be made cycle-disjoint as above, hence costs at least $\lceil(20-1)/2\rceil=10$. Ten rim edges suffice. The classical equality actually fails. Still $\theta=10$, and one eleven-cycle plus four isolated edges gives our labelled transfer. The full 53-label system has three repeated reds and a nonbipartite blue root.
+This implies our transfer conclusion under that exclusion. If two odd cycles
+overlap, keep one and replace the other by a matching missing a shared vertex. If an
+odd cycle has a chord, take the shorter odd subcycle formed with the chord and pair
+the remaining vertices along their path. Both operations preserve cost and coverage,
+and terminate by decreasing the total length of cycles. The resulting triangles
+already give cliques. Every longer remaining cycle has length at least seven and can
+be covered by cliques at one extra unit. Hence at least $\theta(T)-\alpha(T)$ such
+cycles occur within the bound~\eqref{eq:budget}.
 
-\lead{Effective construction.} For fixed $S$, a packing uses at most five marked labels because they consume disjoint nonempty sets of colours. Enumerate their compatible subsets of size at most five and optimize the remaining unmarked paths and cycles after deleting neighbours of the chosen marks. For covering, enumerate the subsets of $S$ paid for and remove the labels hit. On the remaining ordinary paths and cycles of orders $n_i$, add $\sum_i\lceil n_i/2\rceil$. Ordinary pairs and individual labels attain this bound, using any host edge for a singleton. Choosing the paid part of an optimal cover proves the reverse inequality.
+In the 53-triangle example of Section~\ref{sec:53}, restrict to the twenty labels of
+the first blue circuit. Their interaction graph is $C_{20}$ with diameters $0$--$10$
+and $5$--$15$ in cyclic order. The four rim segments of length five and those
+diameters give a totally odd subdivision. The only independent tens on the rim are
+the two alternating sets, each blocked by a diameter. The nine even positions other
+than $0$ pack. Thus $\alpha=9$.
 
-Likewise enumerate packs and resource covers of size at most five for the group problem. In the gap-one case the proof gives a witnessed triangle or a hole of length at most $2a+1\le9$. In all other positive-gap cases it gives at most two extra cycles of bounded group length. Enumerating those choices and the contacts used, including the possible split on page 5, suffices. Thus the proof yields a polynomial-time construction. If needed, $S$ itself can be found by enumeration.
+\Needspace{6\baselineskip}
+Every odd cycle uses exactly one diameter by parity, so has length eleven. Any two
+meet. A minimum circuit cover can be made cycle-disjoint as above, hence costs at
+least $\lceil(20-1)/2\rceil=10$. Ten rim edges suffice. The classical equality
+actually fails. Still $\theta=10$, and one eleven-cycle plus four isolated edges
+gives our labelled transfer. The full 53-label system has three repeated reds and a
+nonbipartite blue root.
 
-{\small\itshape Sources, precise comparison limits and replay instructions are in the accompanying bundle.}
+\subsection{A polynomial-time construction}\label{sec:algorithm}
+
+For fixed $S$, a packing uses at most five marked labels because they consume
+disjoint nonempty sets of colours. Enumerate their compatible subsets of size at
+most five and optimize the remaining unmarked paths and cycles after deleting
+neighbours of the chosen marks. For covering, enumerate the subsets of $S$ paid for
+and remove the labels hit. On the remaining ordinary paths and cycles of orders
+$n_i$, add $\sum_i\lceil n_i/2\rceil$. Ordinary pairs and individual labels attain
+this bound, using any host edge for a singleton. Choosing the paid part of an
+optimal cover proves the reverse inequality.
+
+Likewise enumerate packs and resource covers of size at most five for the group
+problem. In the gap-one case the proof gives a witnessed triangle or a hole of
+length at most $2a+1\le9$. In all other positive-gap cases it gives at most two
+extra cycles of bounded group length. Enumerating those choices and the contacts
+used, including the possible split in Section~\ref{sec:forced}, suffices. Thus the
+proof yields a polynomial-time construction. If needed, $S$ itself can be found by
+enumeration.
+
+\section*{Verification and scope}
+\phantomsection
+\addcontentsline{toc}{section}{Verification and scope}
+The proof combines hand arguments with the finite verification in
+Section~\ref{sec:finite}. To check the certificates and examples, run
+\texttt{bash reproduce.sh} from the directory containing this paper.
+The script needs a C++17 compiler, Python 3.10 or later, Bash, gzip
+and standard shell utilities. The source, proof trees, checkers and
+literature comparison are available at
+\begin{center}
+  \small\repo
+\end{center}
+The certificate proves a statement about arbitrary finite families of
+groups. The example checks concern only the specified hosts. The proof
+has no Lean certification or external referee report. The literature
+comparison establishes no priority claim.
+
+\begin{thebibliography}{9}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\small\raggedright
+\bibitem{SPGT}
+M.~Chudnovsky, N.~Robertson, P.~Seymour and R.~Thomas,
+The strong perfect graph theorem,
+\emph{Ann. of Math.} (2) \textbf{164} (2006), no.~1, 51--229.
+\doi{10.4007/annals.2006.164.51}.
+
+\bibitem{LBT}
+A.~Lakshmanan~S, C.~Bujt\'as and Z.~Tuza,
+Induced cycles in triangle graphs,
+\emph{Discrete Appl. Math.} \textbf{209} (2016), 264--275.
+\doi{10.1016/j.dam.2015.12.012}.
+Theorem numbering follows
+\href{https://arxiv.org/abs/1410.8807v3}{\texttt{arXiv:1410.8807v3}}.
+
+\bibitem{Schrijver}
+A.~Schrijver, Strong $t$-perfection of bad-$K_4$-free graphs,
+\emph{SIAM J. Discrete Math.} \textbf{15} (2002), no.~3, 403--415.
+\doi{10.1137/S0895480101401101}.
+See also the
+\href{https://homepages.cwi.nl/~lex/files/badk4.pdf}{author's manuscript}, p.~3.
+
+\bibitem{ST}
+E.~C.~Sewell and L.~E.~Trotter, Jr.,
+Stability critical graphs and even subdivisions of $K_4$,
+\emph{J. Combin. Theory Ser. B} \textbf{59} (1993), no.~1, 74--84.
+\doi{10.1006/jctb.1993.1055}.
+\end{thebibliography}
 \end{document}

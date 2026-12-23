@@ -13,7 +13,7 @@ For the restricted hosts and triangle families in the paper, up to five exceptio
 
 The note and verification materials are public. The positive transfer is a candidate for novelty, not an established priority claim. The finite parts have replayable checkers; there is no Lean certification or external referee report for this release.
 
-For the separate small-packing project, see [Tuza Triangle Packing](https://github.com/rvsin8/tuza-triangle-packing).
+The companion repository [Tuza Triangle Packing](https://github.com/rvsin8/tuza-triangle-packing) holds a runnable checker for a known example, a cone over the Higman–Sims graph with packing number 50 and cover number 78. It is a baseline: it contains no small-packing theorem and no part of the proof in this paper.
 
 ## Citation
 

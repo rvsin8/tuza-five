@@ -1,0 +1,15 @@
+PASS boundary checks: components, duplicate supports, saturation, witnesses
+TEXT counts [(2, 4, 0, 1), (2, 4, 1, 25), (2, 4, 2, 1109), (2, 4, 3, 7326), (2, 4, 4, 6532), (2, 4, 5, 2062), (2, 5, 5, 403), (3, 5, 5, 894752)] total 912210 maximum groups 10 tags {'T': 368117, 'I': 376031, 'C': 76657, 'P': 91405} elapsed 10.974
+BINARY counts [40518, 7059] total 47577 maximum groups 10 tags {1: 2823, 0: 22722, 5: 7777, 3: 14255} elapsed 11.403
+REJECT text missing first child/root : tuple conflict
+REJECT text invalid opcode : unknown kind X
+REJECT text duplicate triangle vertex : cycle indices
+REJECT text illegal index : cycle indices
+REJECT text invalid cover : cover expense
+REJECT text omitted final node : premature EOF
+REJECT text trailing node : trailing node
+REJECT binary invalid tag : invalid binary tag
+REJECT binary missing final byte : premature binary EOF
+REJECT binary trailing byte : trailing bytes
+REJECT binary fake terminal : bad binary cycle
+PASS independent verification

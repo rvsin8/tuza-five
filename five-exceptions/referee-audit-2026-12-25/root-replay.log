@@ -1,0 +1,79 @@
+Fri Dec 25 21:08:29 UTC 2026
+3be78abedb25d7fffb2246ae2073a6f1a816d2ce
+Linux 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux
+Python 3.12.16
+c++ (Debian 14.2.0-19) 14.2.0
+gzip 1.13
+GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)
+git version 2.56.1
+COMMAND: sha256sum -c SHA256SUMS
+.gitattributes: OK
+.gitignore: OK
+Five.pdf: OK
+Five.tex: OK
+LITERATURE.md: OK
+README.md: OK
+audit5/README.md: OK
+audit5/case5.bin.gz: OK
+audit5/generate.py: OK
+audit5/generation.log: OK
+audit5/verification.log: OK
+audit5/verify.py: OK
+certificate/README.md: OK
+certificate/groups.cert.gz: OK
+certificate/groups.cpp: OK
+certificate/groups.log: OK
+certificate/run.sh: OK
+certificate/verify.cpp: OK
+examples/books.json: OK
+examples/books.py: OK
+examples/check.py: OK
+examples/check.sh: OK
+examples/host23.json: OK
+examples/suspect.txt: OK
+examples/three_books.py: OK
+examples/verify23.py: OK
+prior/discovery.tsv: OK
+queries0.txt: OK
+queries1.txt: OK
+replay.log: OK
+reproduce.sh: OK
+manifest_exit=0
+COMMAND: bash reproduce.sh
+PASS 8 trees, 912210 nodes
+a t k nodes two_triangles triangle_pentagon impossible max_groups
+2 4 0 1 1 0 0 10
+2 4 1 25 17 0 0 7
+2 4 2 1109 642 0 44 8
+2 4 3 7326 3332 0 1295 8
+2 4 4 6532 2435 0 1835 8
+2 4 5 2062 722 0 997 7
+2 5 5 403 0 0 189 7
+3 5 5 894752 360968 91405 92829 10
+Regenerated certificate agrees.
+Root with two disjoint links passed 40518 nodes
+Root with triangle passed 7059 nodes
+PASS 47577 nodes and end of file
+{'3+3': 11446, '3+5': 6880, 'extend': 2491, 'max_groups': 10, 'nodes': 40518, 'quad': 19701}
+{'3+3': 2809, '3+5': 897, 'extend': 332, 'max_groups': 10, 'nodes': 7059, 'quad': 3021}
+bytes before compression 449659
+Python proof regenerated identically.
+secondary wheels [2, 2, 2] host 56 118 triangles 63 nu tau mu(Q) 27 30 30
+secondary wheels [5, 3, 7] host 110 235 triangles 126 nu tau mu(Q) 54 57 57
+Host and all 23 triangles verified. Repeated red pairs in cycle order: [(0, 15), (1, 14), (7, 17), (8, 16), (12, 19), (13, 18)]
+Packing 10 and cover 12 verified.
+Every pair of odd cycles meets. No single vertex hits all odd cycles.
+v e n 15 40 23 lengths [1, 1, 4, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 6, 1, 1, 1] repeated [(0, 1), (2, 3), (4, 6), (5, 11), (7, 9), (8, 10)]
+nu, tau 10 12
+37 host vertices, 98 edges, all 53 triangles. Repeated red classes 4,4,3.
+Connected interactions, totally odd K4 subdivision, blue root C20 + C33.
+Packing 24, cover 26, forgetting colour gives matching 26.
+Induced 20-label graph is C20 with diameters 0-10 and 5-15. Packing 9.
+Transfer labels on C11, C7 and 16 isolated edges:
+[0, 11, 12, 13, 14, 2, 15, 16, 17, 18, 1] [4, 27, 28, 29, 30, 31, 5] [3, 6, 7, 8, 9, 10, 19, 20, 21, 22, 23, 24, 25, 26, 32, 33]
+
+real	0m10.452s
+user	0m9.543s
+sys	0m0.855s
+reproduce_exit=0
+COMMAND: git status --porcelain

@@ -1,0 +1,15 @@
+First C position 27 record Ccd first child Ibcf impossibility root position 17055
+TEXT unaltered exit 0 PASS 8 trees, 912210 nodes
+TEXT unknown tag exit -6 terminate called after throwing an instance of 'std::runtime_error' |   what():  bad proof at line 1
+TEXT duplicate cycle label exit -6 terminate called after throwing an instance of 'std::runtime_error' |   what():  bad proof at line 1
+TEXT q4 invalid payment exit -6 terminate called after throwing an instance of 'std::runtime_error' |   what():  bad proof at line 28
+TEXT deleted first C child exit -6 terminate called after throwing an instance of 'std::runtime_error' |   what():  bad proof at line 31
+TEXT impossibility-row bogus T exit -6 terminate called after throwing an instance of 'std::runtime_error' |   what():  bad proof at line 17056
+TEXT deleted final node exit -6 terminate called after throwing an instance of 'std::runtime_error' |   what():  bad proof at line 912210
+TEXT trailing node exit -6 terminate called after throwing an instance of 'std::runtime_error' |   what():  bad proof at line 912210
+BINARY unaltered exit 0 Root with two disjoint links passed 40518 nodes | Root with triangle passed 7059 nodes | PASS 47577 nodes and end of file
+BINARY unknown tag exit 1 Traceback (most recent call last): |   File "/tmp/tmp9f_oyjok/verify.py", line 70, in <module> |     check(start, [{1}, {0}, {3}, {2}, set()]) |   File "/tmp/tmp9f_oyjok/verify.py", line 63, in check 
+BINARY duplicate cycle label exit 1 Traceback (most recent call last): |   File "/tmp/tmp9f_oyjok/verify.py", line 70, in <module> |     check(start, [{1}, {0}, {3}, {2}, set()]) |   File "/tmp/tmp9f_oyjok/verify.py", line 64, in check 
+BINARY deleted last byte exit 1 Traceback (most recent call last): |   File "/tmp/tmp9f_oyjok/verify.py", line 13, in <genexpr> |     return tuple(next(stream) for _ in range(k)) |                  ^^^^^^^^^^^^ | StopIteration |  | 
+BINARY trailing byte exit 1 Traceback (most recent call last): |   File "/tmp/tmp9f_oyjok/verify.py", line 75, in <module> |     assert next(stream, None) is None |            ^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError
+PASS original checker negative tests

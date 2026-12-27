@@ -1,0 +1,85 @@
+{
+  "hostVertices": 15,
+  "hostEdges": 40,
+  "triangles": 23,
+  "redEdges": 17,
+  "blueEdges": 23,
+  "distinctRimPathsOfFiveVertices": 48,
+  "maxMultiplicity": 2,
+  "degree3Labels": [
+    0,
+    1,
+    7,
+    8,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "redChords": [
+    [
+      0,
+      15
+    ],
+    [
+      1,
+      14
+    ],
+    [
+      7,
+      17
+    ],
+    [
+      8,
+      16
+    ],
+    [
+      12,
+      19
+    ],
+    [
+      13,
+      18
+    ]
+  ],
+  "stableSets": 38599,
+  "nu": 10,
+  "maximumStableSets": 112,
+  "oneMaximumPack": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    17,
+    20
+  ],
+  "tau": 12,
+  "inequality": [
+    36,
+    40
+  ],
+  "oddCompletions": 64,
+  "completionPairChecks": 2016,
+  "oddCycles": 48,
+  "evenCycles": 59,
+  "oddCycleLengths": {
+    "9": 10,
+    "11": 11,
+    "13": 9,
+    "15": 5,
+    "17": 2,
+    "19": 3,
+    "21": 3,
+    "23": 5
+  },
+  "oddCyclePairChecks": 1128,
+  "disjointOddCyclePairs": 0
+}

@@ -12,7 +12,7 @@
 \usepackage[hidelinks,bookmarksnumbered=true,pdfdisplaydoctitle,pdfusetitle]{hyperref}
 \hypersetup{
   pdftitle={Five exceptional edges in triangle packing and covering},
-  pdfsubject={An exact labelled transfer to matching and vertex cover},
+  pdfsubject={A sharp labelled transfer and an odd-cycle packing theorem at cycle rank six},
   pdfkeywords={triangle packing, triangle covering, matching, vertex cover, odd cycles}
 }
 
@@ -50,7 +50,7 @@
 
 \title{\bfseries Five exceptional edges in\\triangle packing and covering}
 \author{Ravneet Singh}
-\date{December 21, 2026}
+\date{December 21, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
 
 \begin{document}
 \thispagestyle{plain}
@@ -65,17 +65,20 @@
 \makeatother
 
 \begin{abstract}
-We study edge-disjoint packings and edge covers of selected triangles in
-graphs containing neither a $K_4$ nor a wheel with a five-vertex rim.
-Outside a set of at most five exceptional edges, each edge belongs to at
-most two selected triangles, and each selected triangle has at most two
-nonexceptional edges of multiplicity two. We construct a disjoint union of isolated
-edges and odd cycles of length at least seven whose matching and
-vertex-cover numbers equal the two triangle optima. We label the edges with distinct
-selected triangles so that incident edges have labels sharing a host edge. In particular, $3\tau\le4\nu$.
-The proof compresses even intervals and uses a finite certificate for a
-covering problem on five colours. A family of 23 triangles shows that
-six exceptional edges can prevent this labelled transfer.
+Let $\F$ be a family of distinct triangles in a finite simple graph with
+no $K_4$ or wheel on a five-vertex rim. Outside a set of at most five exceptional edges,
+each edge occurs at most twice in $\F$, and each triangle has at most
+two such edges occurring twice. Exceptional multiplicities are unrestricted.
+We construct isolated edges and odd cycles of length at least seven
+whose matching and vertex-cover numbers equal the triangle packing and
+covering numbers $\nu$ and $\tau$. Distinct members of $\F$ label the
+edges, with incident edges receiving triangles that share a side. Thus
+$3\tau\le4\nu$ for every subfamily. The proof uses a finite certificate
+on five colours. An infinite family of connected hosts shows that six
+exceptions can prevent any such labelled representation. We also prove
+that the vertex-cover number minus the matching number is at most the
+maximum number of edge-disjoint odd cycles if each component has cycle
+rank at most six. This bound on cycle rank is sharp.
 \end{abstract}
 
 \section{Introduction and main result}\label{sec:main}
@@ -107,9 +110,13 @@ injection $\lambda\colon E(P)\to\F$ such that
   \mu(P)=\nu,\qquad b(P)=\tau,\qquad |E(P)|\le|\F|.
 \]
 Whenever two edges of $P$ meet, their labels share a host edge.
-The constant five is best possible, even if one allows any simple graph
-$P$ without triangles or pentagons.
+The constant five is best possible even if $P$ may be any finite simple
+graph, with the same requirements on its two optima and labels.
 \end{theorem}
+
+We call this a \emph{labelled transfer}. Some triangles may be unused.
+Labels that share a host edge need not be incident in $P$. These two
+freedoms distinguish the conclusion from an exact line-graph representation.
 
 \begin{corollary}\label{cor:ratio}
 Under the hypotheses of Theorem~\ref{thm:main}, $3\tau\le4\nu$.
@@ -138,6 +145,25 @@ blue. The seven triangles form a cycle of conflicts, so $\nu=3$ and
 $\tau=4$. The example with six exceptions in Section~\ref{sec:six}
 satisfies the inequality but admits no labelled transfer.
 
+\paragraph{Relation to earlier work.}
+Tuza's conjecture~\cite{Tuza} asks for $\tau\le2\nu$ for the family of all triangles
+of an arbitrary graph. In the $K_4$-free setting, Munaro~\cite[Theorem~3]{Munaro}
+obtains $\tau\le3\nu/2$ when each triangle shares at most two sides
+with other triangles and each edge lies in at most four triangles.
+Here we allow a third shared side and unbounded multiplicity on a fixed
+set of exceptions, subject to the two conditions in Theorem~\ref{thm:main}.
+We require the wheel exclusion and obtain a representation for selections.
+
+When every multiplicity is at most two, a short proof follows from the
+cycle-rank theorem in Section~\ref{sec:rank}. It concerns a question of
+Jeurissen~\cite{Jeurissen} disproved in general by Seymour~\cite{Seymour}.
+A single exceptional edge of unrestricted multiplicity already permits
+an arbitrarily large clique of conflicts. In that setting the two
+covering problems diverge. Sections~\ref{sec:compression}--\ref{sec:finite}
+handle such cliques, including labels that belong to several of them.
+Section~\ref{sec:comparison} compares the construction with the
+circuit-cover theorem of Sewell and Trotter~\cite{ST}.
+
 \paragraph{Outline.}
 We first reduce the problem to finding disjoint odd cycles within a
 matching bound. Compressing paths between marked triangles gives a
@@ -146,9 +172,9 @@ particular care. When the group packing number is one and the group
 cover number is three, we find a portion of a chain that two lifted
 cycles can omit. For larger packings, a
 finite certificate proves the group lemma for arbitrarily many groups.
-Sections~\ref{sec:examples}--\ref{sec:comparison} give examples, the
-sharpness argument and a comparison with an earlier circuit-cover
-theorem.
+Section~\ref{sec:examples} gives examples.
+Section~\ref{sec:six} proves sharpness by a parity argument and
+identifies the classical graph inside the obstruction.
 
 \section{A reduction to disjoint odd cycles}\label{sec:cycles}
 
@@ -223,7 +249,10 @@ interval returning to that mark. Define the baseline
 A circuit whose intervals are all even already supplies its baseline in unmarked
 independent positions and can be covered by that many ordinary pairs. Set it aside,
 retaining its contribution to $M$. Any external contacts of its marked positions do
-not affect these choices.
+not affect these choices. Indeed, start at a mark and take the odd
+positions around the even circuit. Every mark has even position, and
+alternating ordinary edges give a perfect pairing for the cover. This
+also applies to an even circuit with just one mark.
 
 Group marks connected by even intervals, keeping the interiors of those intervals
 with them. Each group is now a chain, possibly a single mark. Odd intervals are
@@ -280,7 +309,8 @@ Buy the resources of a group cover, adding a singleton for each invalid group. F
 every group identify one covered mark, using one of its purchased colours, a
 purchased link endpoint or any mark at unit cost for a singleton. On a bought link
 of length $2b+1$ use $b+1$ pairs to cover both ends and the interior. On every other
-link use $b$ pairs for its interior. In each chain orient the even intervals away
+link use $b$ pairs for its interior, including on links incident with
+invalid groups. In each chain orient the even intervals away
 from its designated mark. On an interval of length $2b$ use $b$ pairs covering
 everything except the nearer endpoint. Proceeding outwards covers the chain. Each
 pair costs one actual host edge. This proves the upper bound.
@@ -300,6 +330,8 @@ each step a common colour or the link of that pair. Require successive witnesses
 be distinct, also at closure. Call such a choice a \emph{witnessed cycle}. A
 witnessed triangle uses three distinct resources. Multiple links between the same
 groups can be treated as one, since a simple cycle here uses a pair at most once.
+Retain an actual interval and its two contact marks for each link
+used in a lift.
 
 Lift a link by its whole odd interval. Lift a colour by the one edge of $T$ between
 the two marks carrying it. In each visited group join the incoming and outgoing
@@ -380,8 +412,11 @@ groups, since every further group must meet $G$ in colour. Either gives $t\le2$.
 
 Name the ends so that $X$ comes before $Y$ starting from $U$. Use $G,U,J$ via the
 link, any witness between $U,J$, and $X$. Use $G,V,K$ similarly with $Y$. The two
-lifts use disjoint ends of $G$ and skip the interval or intervals between $X$ and
-$Y$. See Figure~\ref{fig:split}.
+middle witnesses cannot use $X$ at $U$ or $Y$ at $V$, since those
+supports miss all colours of $G$. The links at $G$ witness different
+pairs from the middle steps. Thus each triangle has three distinct
+witnesses. The lifts use disjoint ends of $G$ and omit at least one
+positive even interval between $X$ and $Y$. See Figure~\ref{fig:split}.
 
 \begin{figure}[htbp]
 \centering
@@ -520,7 +555,9 @@ Packing $a\le p$ & Cover $t\ge q$ & Conclusion\\
 \begin{proof}[Computer-assisted proof of Lemma~\ref{lem:finite}]
 A record specifies exact supports for distinct groups, and a subset of the links
 known to be present. An embedding in a hypothetical counterexample may have
-additional groups and links. Write $p,q$ for the two bounds in a row.
+additional groups and links. The embedding is injective on group
+indices, even for equal supports. A recorded link stays present in
+every descendant. Write $p,q$ for the two bounds in a row.
 
 For $q=4$, rename colours so the colours occurring as singleton supports are the
 first $k$, with $0\le k\le5$. Start with a representative for each of those supports
@@ -628,7 +665,6 @@ is $C_{11}\cup C_7\cup16K_2$, giving $(\nu,\tau)=(24,26)$ while $\mu(Q)=26$.
 \section{Sharpness at six exceptional edges}\label{sec:six}
 
 \begin{proof}[Proof of the sharpness assertion of Theorem~\ref{thm:main}]
-We use the 23-triangle example from an earlier audit.
 Table~\ref{tab:host} specifies the host by listing its triangles in
 cyclic order. Take the union of their edges, colour the indicated
 edges red and all remaining edges blue.
@@ -656,16 +692,31 @@ $i$ & Triangle & Red & $i$ & Triangle & Red & $i$ & Triangle & Red\\
 \end{tabular}
 \end{table}
 
-Checking the $\binom{15}3=455$ triples gives exactly the displayed triangles. For
-each open neighbourhood and each of its vertices, five successive neighbour
-expansions within that neighbourhood do not return to the start. This excludes a
-triangle or pentagon in each neighbourhood, and hence $K_4,W_5$ in the host. These
-finite loops are in \texttt{examples/verify23.py}. There are 17 red and 23 blue
-edges.
+Write $P_j$ for a path on $j$ vertices. Reading off the edges in
+Table~\ref{tab:host} gives the following induced open neighbourhoods.
+\[
+\begin{array}{c|cccccc}
+v&0,4,8&3&1,2,9&5&6,7&10,11,12,13,14\\ \hline
+G[N(v)]&C_4&C_6&P_7&P_5&P_8&P_4
+\end{array}
+\]
+All are bipartite, excluding $K_4$ and $W_5$. Their edge counts sum to
+$69$. Each host triangle contributes three to this sum, so the $23$
+triangles displayed are all the triangles of $G$.
+
+Each of the $23$ blue edges belongs to two consecutive labels on the
+cyclic list. Of the $17$ red edges, eleven are private and six occur
+twice. Thus $T$ is the $23$-cycle with chords
+\[
+ (0,15),\ (1,14),\ (7,17),\ (8,16),\ (12,19),\ (13,18).
+\]
+Taking the six repeated red edges as $S$ leaves ordinary degree two.
+Conversely each of the twelve cubic labels needs an exceptional side,
+and each host edge meets at most two labels. Hence $|S|\ge6$.
 
 \begin{figure}[htbp]
 \centering
-\begin{minipage}[c]{.42\linewidth}
+\begin{minipage}[c]{.48\linewidth}
 \centering
 \begin{tikzpicture}
   \foreach \i in {0,...,22}
@@ -680,46 +731,313 @@ edges.
   }
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[c]{.53\linewidth}
-\small
-The solid rim records blue conflicts. The six dashed chords record
-repeated red edges and join the following pairs of labels.
-\[
-\begin{array}{lll}
-(0,15) & (1,14) & (7,17)\\[2pt]
-(8,16) & (12,19) & (13,18)
-\end{array}
-\]
-Every odd cycle meets every other odd cycle, although the gap
-$\tau-\nu$ equals two.
+\begin{minipage}[c]{.48\linewidth}
+\centering
+\begin{tikzpicture}
+ \foreach \i/\ang in {X/90,Y/210,Z/330}
+    \coordinate (b\i) at (\ang:2.45);
+ \foreach \i in {13,...,18}
+    \coordinate (b\i) at ({(\i-14)*60-71}:.91);
+ \draw[ordinary] (bX)--(bY)--(bZ)--cycle;
+ \draw[ordinary] (b13)--(b14)--(b15)--(b16)--(b17)--(b18)--cycle;
+ \foreach \i/\j in {X/14,X/17,Y/13,Y/16,Z/15,Z/18}
+    \draw[link] (b\i)--(b\j);
+ \foreach \i in {13,...,18,X,Y,Z}
+    \node[fill=white,circle,draw,inner sep=1.1pt,font=\footnotesize,minimum size=15pt] at (b\i) {$\i$};
+\end{tikzpicture}
 \end{minipage}
-\caption{The interaction graph of the host in Table~\ref{tab:host}.}
+\caption{Left, the blue rim with six red conflicts dashed. Right, the
+graph after seven contractions, with the six attachments dashed.
+Only labelled points are vertices.}
 \label{fig:23}
 \end{figure}
 
-The blue conflicts form a $23$-cycle and the six repeated red
-edges give the chords in Figure~\ref{fig:23}. Taking those six host
-edges as $S$ leaves ordinary degree two. Five cannot suffice since each
-can remove an adjacency at only two of the twelve degree-three labels.
+\paragraph{Three squares.}
+The six chords (dashed) and six rim edges form the squares below.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \dx/\name/\a/\b/\c/\d in {0/A/0/1/14/15,4.3/B/7/8/16/17,8.6/C/12/13/18/19}{
+ \begin{scope}[xshift=\dx cm]
+  \draw[ordinary] (0,0)--(2.1,0) (0,1.1)--(2.1,1.1);
+  \draw[link] (0,0)--(0,1.1) (2.1,0)--(2.1,1.1);
+  \foreach \x/\y/\v in {0/1.1/\a,2.1/1.1/\b,2.1/0/\c,0/0/\d}
+   \node[draw,circle,fill=white,inner sep=1pt,minimum size=15pt] at (\x,\y) {\v};
+  \node at (1.05,.55) {$\name$};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+Each pair of squares has two connectors. The arrows follow the rim modulo $23$.
+\[
+\begin{array}{c|ccc}
+  & A,B & B,C & C,A \\ \hline
+ \text{edge} & (15,16) & (17,18) & (13,14) \\
+ \text{path} & 1\to7 & 8\to12 & 19\to0 \\
+ \text{length of path} & 6 & 4 & 4
+\end{array}
+\]
+These six connectors account for all remaining edges of $T$. Each
+square vertex has exactly one incident connector, and the two vertices
+leading to a given other square are opposite.
 
-Every host edge covers at most two labels. Twelve alternating rim pairs cover all,
-giving $\tau=12$. Positions $1,3,5,7,9,11,13,16,19,22$ pack. An independent eleven
-on the rim must have one gap of three and ten gaps of two. The checker tests each of
-the 23 possible rotations and finds a blocking chord. Hence $\nu=10$.
+\paragraph{The two optima.}
+Let a stable set take two vertices in each of $f$ squares and at most
+one in each other square. It takes at most $3+f$ square vertices.
+Each doubly occupied square uses opposite vertices, so it selects
+the ends in that square of both connectors to one other square. Two
+squares cannot select each other in this way, since both ends of the
+direct edge would be selected. Thus at least $f$ distinct even paths
+have a selected endpoint. A path of length $2k$ supplies at most $k$
+interior vertices to the stable set, or at most $k-1$ if an endpoint
+is selected. In total the bound is
+\[
+      (3+f)+(3+2+2-f)=10 .
+\]
+The labels $1,3,5,7,9,11,13,16,19,22$ attain it. Since a host edge
+covers at most two labels, $\tau\ge12$. Pairing $0,1$ through $20,21$
+consecutively on the rim and covering $22$ separately gives equality.
 
-For each subset of the six chords there are exactly two even-degree completions by
-rim edges. Choose the last rim edge or omit it, then force successive edges by
-degree parity. The last parity equation is automatic. The two completions differ by
-the whole odd rim, so precisely one has odd size. The checker verifies pairwise
-intersection of the vertex supports of these 64 odd completions. This includes every
-odd cycle.
+\paragraph{The obstruction.}
+A cycle leaving a square follows a whole connector to another
+square. It uses at least two vertices of each square it visits, since
+each vertex has only one connector. This also excludes triangles.
+An odd cycle cannot stay in one square. Suppose that two
+vertex-disjoint odd cycles exist. They must visit a common square.
+Each uses at least two vertices there, so each uses exactly two, joined
+by a square edge. Its ends lead to different squares. Hence both cycles
+visit all three squares. Repeating the argument in each square shows
+that together the cycles use six square edges and all six connectors.
+Their lengths therefore sum to
+\[
+              6+3+6+4+4=23,
+\]
+contrary to both lengths being odd.
 
-The interaction graph is triangle-free. In any labelled transfer three incident root
-edges would give a triangle of labels. Thus a candidate root has maximum degree two,
-and each component contributes zero to $b-\mu$ except an odd cycle, contributing
-one. Gap two would require two vertex-disjoint odd cycles of labels. The
-intersection test rules them out.
+Three edges meeting at a vertex of a representing graph would give
+a triangle of distinct labels in the triangle-free graph $T$. Hence any such
+simple graph has maximum degree at most two. Only odd cycle components
+contribute to $b-\mu$, each contributing one. Since $\tau-\nu=2$,
+two such components would give vertex-disjoint odd cycles in $T$ by
+injectivity. This proves the obstruction even for arbitrary simple
+representing graphs. The numerical inequality still holds, since
+$3\tau=36<40=4\nu$.
 \end{proof}
+
+\Needspace{7\baselineskip}
+\begin{corollary}\label{cor:family}
+For every integer $r\ge0$ there is a connected $K_4$- and $W_5$-free
+host on $15+2r$ vertices whose family of all $23+2r$ triangles requires
+exactly six exceptional edges and admits no labelled transfer even
+into an arbitrary finite simple graph. Its interaction graph is connected, every host edge has multiplicity
+at most two, and $(\nu,\tau)=(10+r,12+r)$.
+\end{corollary}
+\begin{proof}
+For $r=0$ take the preceding example. For $r\ge1$ replace the private
+red side $\{2,13\}$ of triangle $3$ by a red path $D$ of length
+$2r+1$ with new internal vertices. Join each internal vertex to $14$
+by a blue edge. The host stays connected. Each new vertex has as
+neighbours its two path neighbours and $14$, inducing a three-vertex
+path. At $2$ and $13$ the old opposite endpoint disappears from the
+neighbourhood and the new path neighbour is a leaf adjacent to $14$.
+In the neighbourhood of $14$ a single edge is replaced by an odd path.
+All other old neighbourhoods can only lose edges. Thus the open
+neighbourhoods remain bipartite.
+
+The only lost triangle is $3$. Its replacements are exactly the
+$2r+1$ triangles formed by the edges of $D$ with $14$. They form a
+chain between the old labels $2$ and $4$ in the interaction graph.
+This lengthens the connector from $1$ to $7$ by $2r$ and changes
+nothing else. The rim is still spanning, the six repeated reds
+still suffice and the twelve cubic labels still force six exceptions.
+
+The stable-set bound increases by $r$. Replace label $3$ in the
+displayed packing by alternate chain labels, including both ends,
+to attain this bound. Pairing on the odd rim and the multiplicity
+bound give $\tau=\lceil(23+2r)/2\rceil=12+r$. The two-cycle argument
+would now give an odd sum $23+2r$, so the same obstruction applies.
+\end{proof}
+
+\subsection{The classical nine-vertex graph}\label{sec:core}
+In the original interaction graph, successively contract the vertices
+$2,4,6,9,11,20,22$, each time merging the indicated vertex with both
+of its current neighbours. The three nonsingleton blocks are
+\[
+   X=\{1,\ldots,7\},\qquad Y=\{8,\ldots,12\},\qquad
+   Z=\{19,20,21,22,0\}.
+\]
+They induce a triangle, and $13,\ldots,18$ induce a hexagon in this
+order. The remaining six edges join $X$ to $14,17$, $Y$ to $13,16$
+and $Z$ to $15,18$ (Figure~\ref{fig:23}). This specifies all 15 edges.
+
+The resulting graph is Sur\'anyi's $L_3$~\cite[p.~406, Figure~1 and
+Remark~1 following Theorem~2.6]{SurLarge}. Its complement already
+appears in~\cite[Figure~1, p.~1031]{SurEarly}. Dong and Luo call the graph $T_9$ and
+give the four possibilities for a connected $\alpha$-critical graph
+of minimum degree at least three and defect three
+\cite[Theorem~9 and Figure~1]{DL}. Here a graph is $\alpha$-critical
+if every edge deletion increases its independence number, and its
+defect is $|V|-2\alpha$.
+
+The inverse operation is Sur\'anyi's vertex split
+\cite[Definition~3.3 and Lemma~3.5, p.~1423]{SurProc}. Partition the
+neighbours into two nonempty sets and distribute them between the
+ends of a new three-vertex path. This preserves criticality and raises
+$\alpha$ by one, giving $3+7=10$ here. A split into two pairs changes
+the degrees of the branch vertices, so ordinary edge subdivision
+alone would not describe the construction. The choice of attachments
+and the realisation by host triangles are essential to the example.
+For example, at $X$ the pair towards $Y$ and $17$ is attached
+to label $7$, and the pair towards $Z$ and $14$ to label $1$.
+The three-square proof establishes the obstruction independently of
+the classification.
+
+\Needspace{12\baselineskip}
+\section{Odd cycles and the cover--matching gap}\label{sec:rank}
+
+For a finite simple graph $H$, write $g(H)=b(H)-\mu(H)$ and let
+$\gamma(H)$ be the largest number of pairwise edge-disjoint odd cycles.
+Jeurissen~\cite[Theorem~4.7]{Jeurissen} found at least $g(H)$ odd cycles,
+each having an edge used by none of the others. He conjectured the
+stronger inequality $g(H)\le\gamma(H)$~\cite[Conjecture~5.1]{Jeurissen}.
+Seymour~\cite{Seymour} gave a counterexample. We give a sharp sufficient
+condition in terms of the cycle rank
+$r(D)=|E(D)|-|V(D)|+1$ of each connected component $D$.
+
+\begin{theorem}[Cycle rank six]\label{thm:rank}
+If $r(D)\le6$ for every component $D$ of $H$, then $g(H)\le\gamma(H)$.
+If also $\Delta(H)\le3$, there exist $g(H)$ vertex-disjoint odd cycles
+satisfying
+\[
+             \sum_C (|C|-1)/2\le\alpha(H).
+\]
+Both conclusions can fail at rank seven.
+\end{theorem}
+
+\begin{proof}
+The initial reductions follow Jeurissen's discussion after
+Conjecture~5.1~\cite{Jeurissen}. We give them also for the cost bound.
+Fix either assertion and choose a counterexample minimizing
+$|V(H)|+|E(H)|$ in the corresponding class. The hypotheses pass to
+subgraphs, since a cycle space of a subgraph embeds in that of its
+ambient component. The graph $H$ is connected by additivity of
+$g$ and $\alpha$. Write $n=|V(H)|$ and $d=g(H)$. Clearly $d>0$.
+If $d=1$, K\H{o}nig's theorem gives an odd cycle. A shortest odd cycle
+is induced, so its cost is at most $\alpha(H)$. Thus $d\ge2$.
+
+If deleting an edge preserves $\alpha$, it preserves $b=n-\alpha$ and
+cannot increase $\mu$. If deleting a vertex lowers $\mu$, it lowers $b$
+by at most one and cannot increase $\alpha$. In either case the smaller
+graph would give at least $d$ cycles with the required properties.
+Thus $H$ is $\alpha$-critical, meaning that deleting any edge raises
+$\alpha$, and $\mu(H-v)=\mu(H)$ for every vertex $v$.
+Gallai's lemma~\cite[Satz~(E.1)]{GallaiLemma} implies that $H$ is
+factor-critical. Indeed, every vertex can be missed by a maximum
+matching and $H$ is connected. Hence $n=2\mu(H)+1$.
+Consequently the defect is
+\[
+                   n-2\alpha(H)=2d-1\ge3.
+\]
+
+\paragraph{Reduction.}
+In a connected $\alpha$-critical graph of order at least four,
+the minimum degree is at least two. For any vertex $u$ of degree two,
+its neighbours are nonadjacent with no other common neighbour, and
+contracting both edges at $u$ preserves criticality~\cite[Lemma~1]{FJ}.
+This removes two vertices and two edges, preserving cycle rank.
+It decreases $\alpha$ by one.
+Indeed, a stable set after contraction lifts by replacing the merged
+vertex by both neighbours if present, or by adding $u$ otherwise.
+Conversely, a stable set before contraction can keep the merged vertex
+if it contains both neighbours, and discard its intersection with the
+triple otherwise. It loses at most one vertex.
+
+Repeat to obtain a connected graph $Q$ of minimum degree at least three.
+The defect is unchanged and $\alpha\ge1$, so every intermediate
+graph has order at least five. Writing
+$q=|V(Q)|$ and $m=|E(Q)|$, we have $3q\le2m\le2q+10$.
+Thus $q\in\{5,7,9\}$ by parity. Defect at least five would force
+$\alpha(Q)=0$ at order five or $Q=K_7$ at order seven, both impossible.
+At order nine it would give $\alpha(Q)\le2$, so the triangle-free
+complement would have at most $20$ edges by Mantel's theorem, giving
+$m\ge16>14$. It follows that $d=2$ and $\alpha(Q)=(q-3)/2$.
+
+\paragraph{Two cycles in the core.}
+We can avoid using the classification in Section~\ref{sec:core}. If $q=5$ then
+$Q=K_5$. Otherwise $Q$ contains a triangle $X$, since some vertex has
+degree at least four by parity and two of its neighbours must be
+adjacent by $\alpha(Q)\le3$. An odd cycle in
+$Q-X$ would give two vertex-disjoint odd cycles. If $Q-X$ is bipartite,
+each part has size $\alpha(Q)$. Every vertex of $X$ has a neighbour in
+each part, hence degree at least four. Now
+$3q+3\le2m\le2q+10$, so $q=7$ with equality throughout.
+The vertices of $X$ have degree four, and those outside it degree three.
+There are six edges from $X$ to its complement, leaving three edges in
+$Q-X$. This is a $K_{2,2}$ minus one edge, say the path $a b c e$.
+The two neighbours of $a$ in $X$ form a triangle with $a$. The third vertex of $X$ misses $a$,
+so it meets $c$ and one of $b,e$, giving a disjoint triangle.
+
+\paragraph{Lifting.}
+Reversing a contraction splits a vertex into a path of length two
+with the old neighbours partitioned between its ends
+\cite[Definition~3.3 and Lemma~3.5]{SurProc}. Both parts are nonempty.
+Vertex-disjoint cycles lift to vertex-disjoint cycles of the same
+parities, since a passage through the split vertex gains zero or two
+edges. For $K_5$, every split with a singleton part simply subdivides an
+edge twice. Up to the first split with two parts of size two the graph
+therefore remains a subdivision of $K_5$ with all five branch vertices
+of degree four and all ten branch paths odd. If such a split occurs,
+take the two triangles of $K_5$ through that corner corresponding to
+the two pairs of incident paths. Their lifts use distinct ends of the
+split and give vertex-disjoint odd cycles. If no such split occurs,
+two triangles meeting only at one corner lift to edge-disjoint odd
+cycles and $H$ still has degree-four vertices.
+
+This proves the required edge-disjointness. In the subcubic case the
+two cycles are vertex-disjoint. Their combined length is even and at
+most $n-1$, so their total cost is at most $(n-3)/2=\alpha(H)$.
+This rules out either counterexample.
+
+Finally the graph $T$ in Section~\ref{sec:six} has rank $29-23+1=7$.
+Its spanning odd cycle gives $\mu(T)=11$, while $b(T)=23-10=13$.
+Thus $g(T)=2$.
+Edge-disjoint cycles in a subcubic graph are vertex-disjoint, since
+a shared vertex would need degree at least four. Thus $\gamma(T)=1$.
+\end{proof}
+
+\begin{corollary}\label{cor:jeurissen}
+The interaction graph $T$ of every family in Theorem~\ref{thm:main}
+satisfies $g(T)\le\gamma(T)$. Six exceptional edges can invalidate
+this inequality.
+\end{corollary}
+\begin{proof}
+Induct on $|\F|$, with the empty case immediate.
+If $T$ is triangle-free, all selected multiplicities are at most two and
+$T$ is subcubic. Each cubic vertex represents a triangle containing
+an exceptional edge, so there are at most ten cubic vertices. Summing
+degrees in a component $D$ gives $2|E(D)|\le2|V(D)|+10$. Apply
+Theorem~\ref{thm:rank}.
+
+Otherwise take a triangle $xyz$ in $T$ and delete $x,y$ to form $T'$.
+The corresponding subfamily still satisfies the hypotheses. Restoring
+$x,y$ increases $b$ by at most two and $\mu$ by at least one, using
+$xy$. It also increases $\gamma$ by at least one, since $xyz$ has no
+edge in $T'$. Induction gives $g(T)\le g(T')+1\le\gamma(T')+1
+\le\gamma(T)$. The same rank-seven example gives sharpness.
+\end{proof}
+
+\paragraph{A short proof at multiplicity two.}
+If all multiplicities are at most two, the common-edge property in
+Section~\ref{sec:cycles} implies that $T$ is triangle-free. Then $\theta(T)=|V(T)|-\mu(T)$ by pairing the
+ends of a maximum matching. Thus $\theta(T)-\alpha(T)=g(T)$.
+Consecutive steps of any cycle then have distinct host-edge names.
+The subcubic conclusion of Theorem~\ref{thm:rank} and
+Lemma~\ref{lem:budget} recover the full transfer in this case
+without the finite group lemma. At unbounded exceptional multiplicity
+even a single common host edge may give an arbitrarily large clique,
+where both the rank bound and the formula for $\theta$ can fail.
+For instance, six triangles sharing a side and otherwise disjoint
+outside that side give $T=K_6$. Here $\theta(T)=1$,
+$|V(T)|-\mu(T)=3$ and the cycle rank is ten.
 
 \section{Comparison and construction}\label{sec:comparison}
 
@@ -761,7 +1079,8 @@ For fixed $S$, a packing uses at most five marked labels because they consume
 disjoint nonempty sets of colours. Enumerate their compatible subsets of size at
 most five and optimize the remaining unmarked paths and cycles after deleting
 neighbours of the chosen marks. For covering, enumerate the subsets of $S$ paid for
-and remove the labels hit. On the remaining ordinary paths and cycles of orders
+and remove the labels hit. Work in the residual ordinary graph $B$,
+ignoring adjacencies due to unpaid colours. On its paths and cycles of orders
 $n_i$, add $\sum_i\lceil n_i/2\rceil$. Ordinary pairs and individual labels attain
 this bound, using any host edge for a singleton. Choosing the paid part of an
 optimal cover proves the reverse inequality.
@@ -771,9 +1090,34 @@ problem. In the gap-one case the proof gives a witnessed triangle or a hole of
 length at most $2a+1\le9$. In all other positive-gap cases it gives at most two
 extra cycles of bounded group length. Enumerating those choices and the contacts
 used, including the possible split in Section~\ref{sec:forced}, suffices. Thus the
-proof yields a polynomial-time construction. If needed, $S$ itself can be found by
-enumeration.
+proof yields a polynomial-time construction.
 
+For an explicit upper bound write $n=|V(G)|$ and $f=|\F|$. With
+array access, a direct implementation uses
+\[
+   O\bigl(n^6+(n+1)^{10}(f+1)+(f+1)^{10}\bigr)
+   \quad\text{time and}\quad O\bigl(n^2+(f+1)^2\bigr)\quad\text{space}.
+\]
+Test the host exclusions on at most six vertices at a time and tabulate
+multiplicities. Each of $O((n+1)^{10})$ candidate sets $S$ takes one
+scan of the triangles. Once a suitable $S$ is fixed, form the interaction
+and group tables. Each search above lists at most nine group positions
+at once, since the two-cycle cases use at most eight. Each step has
+at most five colour and two link choices. Scan the chains in linear
+time per tuple to check contact order, disjointness and cost. The
+searches over sets of at most five labels or resources also fit this
+bound. Store only the current tuple, the tables and the best witnesses.
+
+In particular a group may occur in both triangles of
+Section~\ref{sec:forced}. Test disjointness on the lifted labels,
+permitting the two uses of a chain precisely when their vertex sets
+are disjoint. Retain the required $\tau-\nu$ cycles and take the
+additional labels for isolated edges from the saved maximum stable
+set as in Lemma~\ref{lem:budget}. Restore the pruned labels and
+components in reverse order. These bounds concern construction on
+an input family. The fixed certificate is checked separately.
+
+\Needspace{11\baselineskip}
 \section*{Verification and scope}
 \phantomsection
 \addcontentsline{toc}{section}{Verification and scope}
@@ -786,20 +1130,59 @@ literature comparison are available at
 \begin{center}
   \small\repo
 \end{center}
-The certificate proves a statement about arbitrary finite families of
-groups. The example checks concern only the specified hosts. The proof
-has no Lean certification or external referee report. The literature
-comparison establishes no priority claim.
+The text certificate proves all three rows of Table~\ref{tab:finite}.
+The binary certificate checks the last row by a different search.
+Sections~\ref{sec:six} and~\ref{sec:rank} have direct proofs.
+For supplementary checks, the program \texttt{verify\_structure.py}
+reads the triangle table, reconstructs the interaction graph and its
+contractions, and tests instances of the infinite family. The program
+\texttt{verify\_rank.py} checks the small graphs in the reduction to
+minimum degree three. Both programs are in the \texttt{examples} directory.
 
-\begin{thebibliography}{9}
+A \href{https://github.com/rvsin8/tuza-triangle-packing/blob/559016a2f31bee7b1b3c1333e2cd8ae2767a987a/review/lean/Sharp.lean}{companion Lean development}
+proves the five-exception statement and failure at six using its own
+finite verification. The
+\href{https://github.com/rvsin8/tuza-triangle-packing/blob/559016a2f31bee7b1b3c1333e2cd8ae2767a987a/review/checks/StatementCheck.lean}{statement check}
+and \href{https://github.com/rvsin8/tuza-triangle-packing/actions/runs/52398138837}{replay log}
+record its scope. The new infinite family, cycle-rank theorem and
+the particular arguments printed here have no such formal certification.
+
+\paragraph{Disclosure.}
+OpenAI's ChatGPT and Codex assisted with proof development, literature
+searches, verification programs and manuscript preparation. This
+preprint awaits independent mathematical review. The comparisons
+with earlier work do not establish priority.
+
+\clearpage
+\begin{thebibliography}{99}
 \phantomsection
 \addcontentsline{toc}{section}{References}
-\small\raggedright
+\raggedright
+\setlength{\itemsep}{4pt}
 \bibitem{SPGT}
 M.~Chudnovsky, N.~Robertson, P.~Seymour and R.~Thomas,
 The strong perfect graph theorem,
 \emph{Ann. of Math.} (2) \textbf{164} (2006), no.~1, 51--229.
 \doi{10.4007/annals.2006.164.51}.
+
+\bibitem{DL}
+D.~Dong and S.~Luo, Structure of tight $(k,0)$-stable graphs,
+\emph{Electron. J. Combin.} \textbf{32} (2025), no.~4, Paper~P4.45.
+\doi{10.37236/13791}.
+
+\bibitem{FJ}
+S.~Fiorini and G.~Joret, On a theorem of Sewell and Trotter,
+\emph{European J. Combin.} \textbf{30} (2009), 425--428.
+\doi{10.1016/j.ejc.2008.05.002}.
+
+\bibitem{GallaiLemma}
+T.~Gallai, \href{https://real.mtak.hu/189486/1/cut_MATKUTINT_1964_3_pp401_-_413.pdf}{Maximale Systeme unabh\"angiger Kanten},
+\emph{Magyar Tud. Akad. Mat. Kutat\'o Int. K\"ozl.} \textbf{9} (1964), 401--413.
+
+\bibitem{Jeurissen}
+R.~H.~Jeurissen, Covers, matching and odd cycles of a graph,
+\emph{Discrete Math.} \textbf{13} (1975), 251--260.
+\doi{10.1016/0012-365X(75)90022-9}.
 
 \bibitem{LBT}
 A.~Lakshmanan~S, C.~Bujt\'as and Z.~Tuza,
@@ -808,6 +1191,11 @@ Induced cycles in triangle graphs,
 \doi{10.1016/j.dam.2015.12.012}.
 Theorem numbering follows
 \href{https://arxiv.org/abs/1410.8807v3}{\texttt{arXiv:1410.8807v3}}.
+
+\bibitem{Munaro}
+A.~Munaro, Triangle packings and transversals of some $K_4$-free graphs,
+\emph{Graphs Combin.} \textbf{34} (2018), 647--668.
+\doi{10.1007/s00373-018-1903-y}.
 
 \bibitem{Schrijver}
 A.~Schrijver, Strong $t$-perfection of bad-$K_4$-free graphs,
@@ -821,5 +1209,32 @@ E.~C.~Sewell and L.~E.~Trotter, Jr.,
 Stability critical graphs and even subdivisions of $K_4$,
 \emph{J. Combin. Theory Ser. B} \textbf{59} (1993), no.~1, 74--84.
 \doi{10.1006/jctb.1993.1055}.
+
+\bibitem{Seymour}
+P.~D.~Seymour, Counterexample to a conjecture of Jeurissen,
+\emph{Discrete Math.} \textbf{24} (1978), 315.
+\doi{10.1016/0012-365X(78)90103-6}.
+
+\bibitem{SurEarly}
+L.~Sur\'anyi, On a problem of P.~Erd\H{o}s and A.~Hajnal, in
+\emph{Combinatorial Theory and Its Applications}, Vol.~III,
+Colloq. Math. Soc. J\'anos Bolyai \textbf{4}, North-Holland, 1970, 1029--1041.
+\href{https://old.renyi.hu/bolyai_archivum/04-3.PDF\#page=234}{Figure~1, p.~1031}.
+
+\bibitem{SurProc}
+L.~Sur\'anyi, On line critical graphs, in \emph{Infinite and Finite Sets},
+Vol.~III, Colloq. Math. Soc. J\'anos Bolyai \textbf{10}, North-Holland,
+1975, 1411--1444.
+\href{https://old.renyi.hu/bolyai_archivum/10-3.PDF\#page=344}{Definition~3.3 and Lemma~3.5, p.~1423}.
+
+\bibitem{SurLarge}
+L.~Sur\'anyi, Large $\alpha$-critical graphs with small deficiency
+(On line-critical graphs II),
+\emph{Studia Sci. Math. Hungar.} \textbf{10} (1975), 397--412.
+\href{https://real-j.mtak.hu/5452/1/StudScientMath_10.pdf\#page=416}{Figure~1 and Remark~1, p.~406}.
+
+\bibitem{Tuza}
+Z.~Tuza, A conjecture on triangles of graphs,
+\emph{Graphs Combin.} \textbf{6} (1990), 373--380.
 \end{thebibliography}
 \end{document}

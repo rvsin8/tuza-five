@@ -29,3 +29,28 @@ Packing 24, cover 26, forgetting colour gives matching 26.
 Induced 20-label graph is C20 with diameters 0-10 and 5-15. Packing 9.
 Transfer labels on C11, C7 and 16 isolated edges:
 [0, 11, 12, 13, 14, 2, 15, 16, 17, 18, 1] [4, 27, 28, 29, 30, 31, 5] [3, 6, 7, 8, 9, 10, 19, 20, 21, 22, 23, 24, 25, 26, 32, 33]
+All 23 labels and red sides in the LaTeX table match the host and blue rim.
+Base host has 15 vertices, 40 edges and all 15 predicted neighborhoods.
+n=23, m=29, alpha=10, vertex cover=13, matching=11, clique cover=12, odd circuits=48, max disjoint=1
+All 15 contracted edges agree with the L3 / T9 graph.
+Of 27 labelled corner splits, 8 prevent two vertex-disjoint odd cycles.
+n=15, m=21, alpha=6, vertex cover=9, matching=7, clique cover=8, odd circuits=48, max disjoint=1
+n=25, m=31, alpha=11, vertex cover=14, matching=12, clique cover=13, odd circuits=48, max disjoint=1
+n=27, m=33, alpha=12, vertex cover=15, matching=13, clique cover=14, odd circuits=48, max disjoint=1
+n=29, m=35, alpha=13, vertex cover=16, matching=14, clique cover=15, odd circuits=48, max disjoint=1
+n=31, m=37, alpha=14, vertex cover=17, matching=15, clique cover=16, odd circuits=48, max disjoint=1
+n=33, m=39, alpha=15, vertex cover=18, matching=16, clique cover=17, odd circuits=48, max disjoint=1
+n=35, m=41, alpha=16, vertex cover=19, matching=17, clique cover=18, odd circuits=48, max disjoint=1
+n=37, m=43, alpha=17, vertex cover=20, matching=18, clique cover=19, odd circuits=48, max disjoint=1
+n=39, m=45, alpha=18, vertex cover=21, matching=19, clique cover=20, odd circuits=48, max disjoint=1
+n=41, m=47, alpha=19, vertex cover=22, matching=20, clique cover=21, odd circuits=48, max disjoint=1
+n=43, m=49, alpha=20, vertex cover=23, matching=21, clique cover=22, odd circuits=48, max disjoint=1
+n=53, m=59, alpha=25, vertex cover=28, matching=26, clique cover=27, odd circuits=48, max disjoint=1
+n=63, m=69, alpha=30, vertex cover=33, matching=31, clique cover=32, odd circuits=48, max disjoint=1
+n=83, m=89, alpha=40, vertex cover=43, matching=41, clique cover=42, odd circuits=48, max disjoint=1
+n=123, m=129, alpha=60, vertex cover=63, matching=61, clique cover=62, odd circuits=48, max disjoint=1
+n=223, m=229, alpha=110, vertex cover=113, matching=111, clique cover=112, odd circuits=48, max disjoint=1
+All finite checks passed.
+order 5: 5 matrices, 1 of defect at least three
+order 7: 302 matrices, 43 of defect at least three
+order 9: 6057 matrices, 1971 of defect at least three

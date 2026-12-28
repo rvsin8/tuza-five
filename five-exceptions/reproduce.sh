@@ -13,3 +13,5 @@ cmp "$d/new.bin" "$d/old.bin"
 echo "Python proof regenerated identically."
 bash examples/check.sh
 python3 -ISB examples/three_books.py
+python3 -ISB examples/verify_structure.py
+python3 -ISB examples/verify_rank.py

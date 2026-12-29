@@ -10,6 +10,14 @@ Under these assumptions a labelled graph of isolated edges and odd cycles of len
 
 Six exceptions can prevent any such labelled transfer, even into an arbitrary simple graph. The base obstruction has 23 triangles, ν = 10 and τ = 12. It satisfies 36 < 40. This threshold concerns the representation alone. The paper does not resolve Tuza’s general conjecture.
 
+## See the sharpness obstruction
+
+The exact interaction graph puts the 23 triangle labels on the rim, with six repeated-red chords. Squares mark the twelve degree-three labels, filled labels give a packing of ten, and the three-square decomposition accounts for every edge. Two vertex-disjoint odd cycles would together use exactly 23 edges, an impossibility because the sum of two odd lengths is even. This prevents the labelled representation, not the numerical inequality.
+
+![Exact 23-label conflict graph with six repeated-red chords; three-square parity proof of the transfer obstruction](five-exceptions/visuals/six-exception-obstruction.svg)
+
+[Visual supplement, verification and rendering](five-exceptions/visuals/README.md) · [Full proof and table, Section 7](five-exceptions/Five.pdf)
+
 ## What changed in this revision
 
 - **Section 7** gives a direct proof with three squares, identifies Surányi’s classical nine-vertex graph, and constructs connected examples with 23 + 2r triangles for every integer r ≥ 0.

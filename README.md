@@ -1,8 +1,8 @@
 # Five exceptional edges in triangle packing and covering
 
-![Hand-painted circular graph with intersecting colored triangular motifs](docs/project-cover.webp)
+![Nineteenth-century Punjabi phulkari with geometric diamond and triangle motifs](docs/project-cover.webp)
 
-*Illustrative project cover: an ink-and-watercolor circular network of intersecting triangular motifs. This is cover art, not the mathematical obstruction diagram.*
+*Historical cover art: [Head Shawl (Phulkari), 19th century, Punjab, Cleveland Museum of Art, 1940.595](https://www.clevelandart.org/art/1940.595). Public domain (CC0); original museum photograph proportionally resized on a white matte. Not a project result.*
 
 Ravneet Singh · Preprint, revised December 28, 2026 · [Independent feedback requested](https://github.com/rvsin8/tuza-five/issues/3). Priority remains open; audits are AI-assisted.
 

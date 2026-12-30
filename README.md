@@ -1,5 +1,9 @@
 # Five exceptional edges in triangle packing and covering
 
+![Hand-painted circular graph with intersecting colored triangular motifs](docs/project-cover.webp)
+
+*Illustrative project cover: an ink-and-watercolor circular network of intersecting triangular motifs. This is cover art, not the mathematical obstruction diagram.*
+
 Ravneet Singh · Preprint, revised December 28, 2026 · [Independent feedback requested](https://github.com/rvsin8/tuza-five/issues/3). Priority remains open; audits are AI-assisted.
 
 For a finite simple host with no K₄ or wheel on a five-vertex rim, select a family of distinct triangles. Allow at most five exceptional edges of arbitrary selected-triangle multiplicity; all other edges have multiplicity at most two. Each selected triangle may contain at most two ordinary edges of multiplicity two.
